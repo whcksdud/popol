@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>조찬영 | AI Engineer Portfolio</title>
+    
+    <!-- Fonts -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    
+    <!-- Lucide Icons (Minimalist UI Icons) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Mermaid.js for Rendering Diagrams -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'neutral',
+            securityLevel: 'loose',
+            flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' }
+        });
+    </script>
+
+    <style>
+        /* Base Variables & Reset */
+        :root {
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --primary-hover: #1d4ed8;
+            --text-main: #0f172a;
+            --text-sub: #475569;
+            --text-muted: #94a3b8;
+            --bg-main: #ffffff;
+            --bg-sub: #f8fafc;
+            --border: #e2e8f0;
+            --border-hover: #cbd5e1;
+            --max-width: 1100px;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-main);
+            line-height: 1.6;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Common Elements */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 6rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            letter-spacing: -0.02em;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* Badge Styles */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            background-color: var(--bg-sub);
+            color: var(--text-sub);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .badge.primary {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border-color: rgba(37, 99, 235, 0.15);
+        }
+
+        /* Grid Layout helpers */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        /* Floating Print Button */
+        .btn-print-floating {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 9999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .btn-print-floating:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        #hero {
+            padding-top: 6rem;
+            padding-bottom: 6rem;
+            background-color: var(--bg-sub);
+        }
+
+        .hero-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-title-sub {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-desc {
+            font-size: 1.125rem;
+            color: var(--text-sub);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            word-break: keep-all;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+            max-width: 550px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            background-color: var(--bg-main);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-sm);
+            transform: translateY(-2px);
+        }
+
+        .contact-item i {
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        /* About / Key Achievements */
+        .achievement-highlight {
+            background-color: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2.5rem;
+        }
+
+        .achievement-highlight h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-highlight p {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            word-break: keep-all;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .achievement-card {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            transition: var(--transition);
+        }
+
+        .achievement-card:hover {
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .achievement-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .achievement-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.01em;
+        }
+
+        .achievement-card p {
+            font-size: 0.925rem;
+            color: var(--text-sub);
+            word-break: keep-all;
+        }
+
+        /* Tech Stack Section */
+        .skills-category {
+            background-color: var(--bg-sub);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .skills-category h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.75rem;
+        }
+
+        .skills-category h3 i {
+            color: var(--primary);
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        /* Experience Timeline & Projects */
+        .company-header {
+            margin-bottom: 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px dashed var(--border);
+            padding-bottom: 1.5rem;
+        }
+
+        .company-title h3 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .company-title p {
+            font-size: 1.05rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 0.25rem;
+        }
+
+        .company-period {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            font-weight: 500;
+            text-align: right;
+            background-color: var(--bg-sub);
+            padding: 0.375rem 0.75rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        /* Project Card with Tabs */
+        .project-card {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin-bottom: 3rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border-hover);
+        }
+
+        .project-card-header {
+            padding: 2rem;
+            background-color: var(--bg-main);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .project-title-area {
+            flex: 1;
+        }
+
+        .project-meta-date {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .project-card h4 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-summary {
+            font-size: 1rem;
+            color: var(--text-sub);
+            word-break: keep-all;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .project-metric-box {
+            background-color: var(--primary-light);
+            border: 1px solid rgba(37, 99, 235, 0.12);
+            padding: 1rem 1.25rem;
+            border-radius: 10px;
+            text-align: right;
+            min-width: 200px;
+        }
+
+        .project-metric-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .project-metric-value {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* Tabs Navigation inside Project Cards */
+        .project-tabs {
+            display: flex;
+            background-color: var(--bg-sub);
+            border-bottom: 1px solid var(--border);
+            padding: 0 1.5rem;
+        }
+
+        .tab-btn {
+            padding: 1rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-sub);
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-btn i {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Tab Content Styling with height transition helper */
+        .tab-panes {
+            position: relative;
+        }
+
+        .tab-pane {
+            /* We use physical visibility hide to allow Mermaid to render size in the DOM */
+            height: 0;
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+            padding: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .tab-pane.active {
+            height: auto;
+            overflow: visible;
+            opacity: 1;
+            pointer-events: auto;
+            padding: 2rem;
+        }
+
+        /* Detail lists inside Overview Tab */
+        .project-details-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2.5rem;
+        }
+
+        .detail-block {
+            margin-bottom: 1.75rem;
+        }
+
+        .detail-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-block h5 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .detail-block h5 i {
+            color: var(--primary);
+            width: 18px;
+            height: 18px;
+        }
+
+        .detail-list {
+            padding-left: 1.25rem;
+        }
+
+        .detail-list li {
+            list-style-type: disc;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            word-break: keep-all;
+        }
+
+        /* Mermaid Wrapper */
+        .diagram-container {
+            background-color: var(--bg-sub);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            overflow-x: auto;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .diagram-container .mermaid {
+            width: 100%;
+            text-align: center;
+        }
+
+        .diagram-desc {
+            font-size: 0.875rem;
+            color: var(--text-sub);
+            background-color: var(--bg-sub);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+            word-break: keep-all;
+        }
+
+        .diagram-selector {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        .diagram-sub-btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-main);
+            color: var(--text-sub);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .diagram-sub-btn.active, .diagram-sub-btn:hover {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        /* Research & Publications / Awards Grid */
+        .academic-card {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .academic-card:hover {
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-md);
+        }
+
+        .academic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            gap: 1.5rem;
+        }
+
+        .academic-title-area h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .academic-pub-meta {
+            font-size: 0.875rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 0.25rem;
+        }
+
+        .academic-date {
+            font-size: 0.875rem;
+            color: var(--text-sub);
+            font-weight: 500;
+            background-color: var(--bg-sub);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .academic-desc {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            word-break: keep-all;
+            margin-bottom: 1.25rem;
+        }
+
+        .academic-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .academic-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .academic-link:hover {
+            color: var(--primary-hover);
+            text-decoration: underline;
+        }
+
+        .awards-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .award-item {
+            background-color: var(--bg-sub);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .award-item:hover {
+            background-color: var(--bg-main);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .award-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .award-info h5 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .award-info p {
+            font-size: 0.825rem;
+            color: var(--text-sub);
+            margin-top: 0.15rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-sub);
+            border-top: 1px solid var(--border);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .footer-socials a {
+            color: var(--text-sub);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border);
+        }
+
+        .footer-socials a:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Scroll reveal animation styles */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 3rem; }
+            .project-details-grid { grid-template-columns: 1fr; gap: 2rem; }
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 4rem 0; }
+            .hero-wrapper { flex-direction: column; text-align: center; gap: 2.5rem; }
+            .hero-desc { margin: 0 auto 2.5rem; }
+            .contact-grid { grid-template-columns: 1fr; margin: 0 auto; }
+            .grid-2, .grid-3, .achievements-grid, .awards-list { grid-template-columns: 1fr; }
+            .project-card-header { flex-direction: column; gap: 1rem; }
+            .project-metric-box { text-align: left; width: 100%; min-width: auto; }
+            .company-header { flex-direction: column; gap: 1rem; }
+            .company-period { text-align: left; }
+        }
+
+        /* Print Styles - Elegant single/multi-page print formats */
+        @media print {
+            .btn-print-floating, .tab-btn, .diagram-selector, .academic-links {
+                display: none !important;
+            }
+            body {
+                background-color: white !important;
+                color: black !important;
+                font-size: 10pt !important;
+            }
+            section {
+                padding: 2rem 0 !important;
+                page-break-inside: avoid;
+                border-bottom: 1px solid #ddd !important;
+            }
+            #hero {
+                padding-top: 0 !important;
+            }
+            .container {
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+            .project-card {
+                border: 1px solid #ddd !important;
+                box-shadow: none !important;
+                margin-bottom: 2rem !important;
+                page-break-inside: avoid;
+            }
+            .project-card-header {
+                padding: 1.5rem !important;
+            }
+            .tab-pane {
+                height: auto !important;
+                overflow: visible !important;
+                opacity: 1 !important;
+                padding: 1.5rem !important;
+            }
+            /* Show all tabs in print */
+            .tab-pane:not(.active) {
+                display: block !important;
+                border-top: 1px solid #eee;
+            }
+            .tab-pane h5 {
+                margin-top: 1rem;
+            }
+            /* Hide architecture diagrams in print to save space, but show text details */
+            .tab-pane[id$="-architecture"], .tab-pane[id$="-workflows"] {
+                display: none !important;
+            }
+            .project-details-grid {
+                grid-template-columns: 1fr !important;
+                gap: 1rem !important;
+            }
+            .awards-list {
+                grid-template-columns: 1fr 1fr !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Print Button -->
+    <button class="btn-print-floating" onclick="window.print()">
+        <i data-lucide="printer"></i> PDF 저장 / 인쇄
+    </button>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container hero-wrapper">
+            <div class="hero-content">
+                <p class="hero-title-sub">AI & MLOps Engineer</p>
+                <h1 class="hero-title">조찬영입니다.</h1>
+                <p class="hero-desc">
+                    LLM/STT/OCR 모델의 서빙 파이프라인 설계부터 비동기 처리 최적화, 사내 통합 로그인(OIDC) 인프라 구축, 관찰성 확보까지 경험을 보유한 AI 엔지니어입니다.
+                </p>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <i data-lucide="mail"></i>
+                        <a href="mailto:ksnu2001598@gmail.com">ksnu2001598@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <i data-lucide="phone"></i>
+                        <span>+82 10-6671-2879</span>
+                    </div>
+                    <div class="contact-item">
+                        <i data-lucide="book-open"></i>
+                        <a href="https://health-coding.tistory.com/" target="_blank">기술 블로그</a>
+                    </div>
+                    <div class="contact-item">
+                        <i data-lucide="graduation-cap"></i>
+                        <span>국립군산대학교 소프트웨어학과 (3.9/4.5)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Key Achievements Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">핵심 성과 요약</h2>
+            
+            <div class="achievement-highlight">
+                <h3>인프라 고도화 및 최적화</h3>
+                <p>다양한 AI 서빙 환경을 Docker, Celery, Grafana 기반으로 구축하고 배포 자동화 파이프라인과 실시간 모니터링 대시보드를 설계했습니다.</p>
+            </div>
+
+            <div class="achievements-grid">
+                <div class="achievement-card reveal">
+                    <div class="achievement-icon">
+                        <i data-lucide="zap"></i>
+                    </div>
+                    <h4>서빙 엔진 vLLM 전환 및 최적화</h4>
+                    <p>Ollama에서 vLLM으로 LLM 서빙 엔진을 전격 전환하여, 동시 추론 처리 속도(Latency)와 처리량(Tokens/sec)을 혁신적으로 개선하였습니다.</p>
+                </div>
+
+                <div class="achievement-card reveal">
+                    <div class="achievement-icon">
+                        <i data-lucide="activity"></i>
+                    </div>
+                    <h4>관찰성(Observability) 인프라 구축</h4>
+                    <p>Prometheus, Loki, Grafana를 통합하여 LLM API Gateway 및 Celery 비동기 타스크의 성능 메트릭과 구조화 로그 분석 환경을 설계하고 구축하였습니다.</p>
+                </div>
+
+                <div class="achievement-card reveal">
+                    <div class="achievement-icon">
+                        <i data-lucide="mic"></i>
+                    </div>
+                    <h4>STT 병렬 처리 파이프라인 설계</h4>
+                    <p>Whisper 모델 기반의 대용량 음성 처리를 구현하기 위해 Celery 비동기 작업 큐와 MinIO 오브젝트 스토리지를 도입하여 파이프라인 데이터 처리의 안정성을 대폭 확보했습니다.</p>
+                </div>
+
+                <div class="achievement-card reveal">
+                    <div class="achievement-icon">
+                        <i data-lucide="eye"></i>
+                    </div>
+                    <h4>PaddleOCR 및 VLM 기반 지능형 OCR</h4>
+                    <p>PaddleOCR 및 표 추출(Table Extraction) 알고리즘을 설계하고 Gitea Actions 기반 CI/CD 테스트 환경을 구축하여 문서 테이블 구조 복원 정확도를 대폭 향상했습니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">기술 스택</h2>
+            <div class="skills-category reveal" style="background-color: var(--bg-sub); border-radius: 12px; padding: 2.5rem; border: 1px solid var(--border); text-align: center;">
+                <div class="skills-list" style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;">
+                    <span class="badge primary" style="font-size: 1rem; padding: 0.5rem 1.25rem;">Python</span>
+                    <span class="badge primary" style="font-size: 1rem; padding: 0.5rem 1.25rem;">FastAPI</span>
+                    <span class="badge primary" style="font-size: 1rem; padding: 0.5rem 1.25rem;">Celery</span>
+                    <span class="badge primary" style="font-size: 1rem; padding: 0.5rem 1.25rem;">Redis</span>
+                    <span class="badge primary" style="font-size: 1rem; padding: 0.5rem 1.25rem;">Docker</span>
+                    <span class="badge primary" style="font-size: 1rem; padding: 0.5rem 1.25rem;">Grafana</span>
+                    <span class="badge primary" style="font-size: 1rem; padding: 0.5rem 1.25rem;">Gitea Actions (CI/CD)</span>
+                    <span class="badge primary" style="font-size: 1rem; padding: 0.5rem 1.25rem;">Linux / Ubuntu</span>
+                    <span class="badge primary" style="font-size: 1rem; padding: 0.5rem 1.25rem;">RAG</span>
+                    <span class="badge primary" style="font-size: 1rem; padding: 0.5rem 1.25rem;">NLP</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Projects Section -->
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title">경력 사항</h2>
+            
+            <!-- Company Info -->
+            <div class="company-header reveal">
+                <div class="company-title">
+                    <h3>한맥기술</h3>
+                    <p>연구원 (개발자)</p>
+                </div>
+                <div class="company-period">
+                    2024.05 ~ 재직중
+                </div>
+            </div>
+
+            <!-- Project 1: RAG -->
+            <div class="project-card reveal">
+                <div class="project-card-header">
+                    <div class="project-title-area">
+                        <span class="project-meta-date">2024.08 ~ 2025.04</span>
+                        <h4>1. RAG 기반 건설 문서 검색 시스템 구축 및 고도화</h4>
+                        <p class="project-summary">사내에서 방대하게 활용되는 도메인 건설 문서를 정확하게 찾아주는 스마트 검색 파이프라인을 구축하고 성능을 검증했습니다.</p>
+                        <div class="project-tags">
+                            <span class="badge">Python</span>
+                            <span class="badge">FastAPI</span>
+                            <span class="badge">Milvus</span>
+                            <span class="badge">Hybrid Search</span>
+                            <span class="badge">Reranker</span>
+                            <span class="badge">DeepSeek R1</span>
+                            <span class="badge">Docker</span>
+                        </div>
+                    </div>
+                    <div class="project-metric-box">
+                        <p class="project-metric-label">검색 정확도 향상</p>
+                        <p class="project-metric-value">+40% (키워드 대비)</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Tabs -->
+                <div class="project-tabs">
+                    <button class="tab-btn active" onclick="switchTab(this, 'rag-overview')">
+                        <i data-lucide="info"></i> 개요 및 성과
+                    </button>
+                    <button class="tab-btn" onclick="switchTab(this, 'rag-architecture')">
+                        <i data-lucide="git-fork"></i> 시스템 아키텍처
+                    </button>
+                    <button class="tab-btn" onclick="switchTab(this, 'rag-workflows')">
+                        <i data-lucide="shuffle"></i> 핵심 워크플로우
+                    </button>
+                </div>
+
+                <div class="tab-panes">
+                    <!-- Overview -->
+                    <div id="rag-overview" class="tab-pane active">
+                        <div class="project-details-grid">
+                            <div>
+                                <div class="detail-block">
+                                    <h5><i data-lucide="check-circle-2"></i> 담당 역할 및 수행 업무</h5>
+                                    <ul class="detail-list">
+                                        <li>FastAPI + Milvus 기반 사내 문서 검색용 RAG 시스템 구축</li>
+                                        <li>BM25(키워드 검색) 및 Dense Retrieval(의미 검색) 기반의 Hybrid Search 구조 설계</li>
+                                        <li>Reranker 적용을 통한 검색 품질 개선</li>
+                                        <li>QA 데이터셋 구축 및 검색 정확도(Retrieval Accuracy) 기반 자체 평가 체계 설계</li>
+                                        <li>청킹 전략·임베딩 모델·Top-K 실험 자동화 프레임워크 개발</li>
+                                        <li>최신 LLM/SLM Docker 기반 PoC 수행 (DeepSeek R1, Phi-4)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="detail-block">
+                                    <h5><i data-lucide="award"></i> 주요 성과지표</h5>
+                                    <ul class="detail-list">
+                                        <li>단순 키워드 검색 대비 하이브리드 검색 및 리랭킹 적용으로 <strong>검색 정확도 약 40% 향상</strong></li>
+                                        <li>실제 도메인 검증 데이터셋 도입으로 검색 성능 최적화 조합 도출</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Architecture -->
+                    <div id="rag-architecture" class="tab-pane">
+                        <div class="diagram-container">
+                            <pre class="mermaid">
+flowchart LR
+    사용자[사용자/웹 앱] -->|1. 건설 문서 질문| API[FastAPI 검색 엔진]
+    API -->|2. 형태소 & 벡터 병렬 검색| DB[(Milvus / BM25 데이터베이스)]
+    API -->|3. 문맥 기반 답변 생성| LLM[DeepSeek / Phi-4 AI 모델]
+    LLM -->|4. 출처 포함 최종 답변| 사용자
+                            </pre>
+                        </div>
+                        <p class="diagram-desc">
+                            <strong>쉽게 이해하는 시스템 구조:</strong> 사용자가 질문을 입력하면, 검색 엔진이 사내 문서에서 가장 관련이 깊은 본문 구절들을 찾아낸 뒤, AI 모델(LLM)에 근거 자료로 제공하여 오답 없이 정확한 답변을 생성하도록 돕는 구조입니다.
+                        </p>
+                    </div>
+
+                    <!-- Workflows -->
+                    <div id="rag-workflows" class="tab-pane">
+                        <div class="diagram-container">
+                            <pre class="mermaid">
+sequenceDiagram
+    사용자->>검색 엔진 (FastAPI): 1. 질문 입력 (예: 콘크리트 배합 설계 기준)
+    검색 엔진 (FastAPI)->>문서 저장소 (Milvus/BM25): 2. 연관된 문서 구절 찾기 (하이브리드 검색)
+    문서 저장소 (Milvus/BM25)-->>검색 엔진 (FastAPI): 3. 검색된 문서 근거 반환
+    검색 엔진 (FastAPI)->>AI 모델 (LLM): 4. 질문과 문서 근거 전달
+    AI 모델 (LLM)-->>사용자: 5. 정확한 최종 답변 전달 (참조 출처 표시)
+                            </pre>
+                        </div>
+                        <p class="diagram-desc">
+                            <strong>쉽게 이해하는 동작 흐름:</strong> 사내 문서를 안전하게 보관하면서 사용자가 무언가를 물어볼 때 문서 내에서 연관 구절을 빠르게 수색해 답변해 주는 자동화된 백과사전 프로세스입니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: STT -->
+            <div class="project-card reveal">
+                <div class="project-card-header">
+                    <div class="project-title-area">
+                        <span class="project-meta-date">2024.10 ~ 2025.02</span>
+                        <h4>2. STT 모델 자동화 추론 및 신뢰도 시각화 시스템 구축</h4>
+                        <p class="project-summary">대용량 음성 처리 도중의 동기적 타임아웃 문제를 해결하고, Whisper 전사 신뢰도 점수를 기반으로 비개발직군도 한눈에 모델 품질을 비교 및 평가할 수 있는 플랫폼을 개발했습니다.</p>
+                        <div class="project-tags">
+                            <span class="badge">Whisper</span>
+                            <span class="badge">Celery</span>
+                            <span class="badge">Redis</span>
+                            <span class="badge">Streamlit</span>
+                            <span class="badge">Plotly</span>
+                        </div>
+                    </div>
+                    <div class="project-metric-box">
+                        <p class="project-metric-label">도메인 특화 품질 달성</p>
+                        <p class="project-metric-value">WER 10% 미만</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Tabs -->
+                <div class="project-tabs">
+                    <button class="tab-btn active" onclick="switchTab(this, 'stt-overview')">
+                        <i data-lucide="info"></i> 개요 및 성과
+                    </button>
+                    <button class="tab-btn" onclick="switchTab(this, 'stt-architecture')">
+                        <i data-lucide="git-fork"></i> 시스템 아키텍처
+                    </button>
+                    <button class="tab-btn" onclick="switchTab(this, 'stt-workflows')">
+                        <i data-lucide="shuffle"></i> 핵심 워크플로우
+                    </button>
+                </div>
+
+                <div class="tab-panes">
+                    <!-- Overview -->
+                    <div id="stt-overview" class="tab-pane active">
+                        <div class="project-details-grid">
+                            <div>
+                                <div class="detail-block">
+                                    <h5><i data-lucide="check-circle-2"></i> 담당 역할 및 수행 업무</h5>
+                                    <ul class="detail-list">
+                                        <li>Whisper 기반 STT 시스템 구축</li>
+                                        <li>문장 및 단어 단위 신뢰도(Confidence Score) 분석 기능 개발</li>
+                                        <li>Celery + Redis 기반 비동기 작업 큐 설계로 대용량 데이터 처리 안정화</li>
+                                        <li>장시간 음성 처리를 위한 백그라운드 워크플로우 구축</li>
+                                        <li>Plotly 및 Streamlit 기반 품질 비교 및 성능 시각화 환경 제공</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="detail-block">
+                                    <h5><i data-lucide="award"></i> 주요 성과지표</h5>
+                                    <ul class="detail-list">
+                                        <li>건설 도메인 현장에 최적화된 STT 모델 발굴로 <strong>단어 오류율(WER) 10% 미만 달성</strong></li>
+                                        <li>비동기 작업대기열 도입으로 대용량 음성 처리 도중 서비스 다운 타임아웃 방지</li>
+                                        <li>대시보드로 편리한 전사 품질 확인 제공</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Architecture -->
+                    <div id="stt-architecture" class="tab-pane">
+                        <div class="diagram-container">
+                            <pre class="mermaid">
+flowchart TD
+    User((비개발 직군 / 평가자))
+    Dashboard["Streamlit 대시보드\n(성능 시각화 및 모델 비교)"]
+
+    subgraph Backend_Layer ["API 백엔드 계층 (FastAPI)"]
+        APIServer["STT API 서버\n(음성 업로드 및 상태 조회)"]
+    end
+
+    subgraph Async_Queue_Layer ["비동기 작업 큐 계층"]
+        Redis[("Redis\n(메시지 브로커 & 캐시)")]
+        CeleryWorker["Celery 워커\n(백그라운드 비동기 처리)"]
+    end
+
+    subgraph Inference_Analysis_Layer ["STT 추론 및 분석 계층"]
+        WhisperModel["Whisper STT 모델\n(자동 음성 인식)"]
+        ConfidenceAnalyzer["신뢰도 분석 엔진\n(단어/문장 단위 신뢰도 분석)"]
+        WERCalculator["오류율 계산기\n(정량적 품질 지표 WER 산출)"]
+    end
+
+    subgraph Storage_Layer ["데이터 저장소 계층"]
+        FileStore[("음성 파일 저장소\n(MinIO / 로컬)")]
+        DB[("데이터베이스\n(전사 결과 및 메타데이터)")]
+    end
+
+    User <-->|결과 확인 및 비교| Dashboard
+    Dashboard <-->|데이터 요청| APIServer
+
+    APIServer -->|음성 파일 저장| FileStore
+    APIServer -->|비동기 작업 큐잉| Redis
+    Redis -->|작업 할당| CeleryWorker
+
+    CeleryWorker -->|음성 데이터 로드| FileStore
+    CeleryWorker -->|추론 요청| WhisperModel
+    WhisperModel -->|텍스트 & 토큰 신뢰도| ConfidenceAnalyzer
+    ConfidenceAnalyzer --> WERCalculator
+
+    WERCalculator -->|최종 결과 및 지표 저장| DB
+    APIServer <-->|결과 조회| DB
+                            </pre>
+                        </div>
+                        <p class="diagram-desc">
+                            <strong>쉽게 이해하는 시스템 구조:</strong> 용량이 크거나 긴 녹음 파일을 올렸을 때 화면이 멈추지 않고 백그라운드에서 안전하게 전사되도록 설계된 구조입니다. 웹 서버(FastAPI), 비동기 대기열(Celery/Redis), 그리고 Whisper STT 추론 엔진 및 분석기가 계층별(Layer)로 완벽하게 분리되어 가용성과 안정성을 극대화합니다.
+                        </p>
+                    </div>
+
+                    <!-- Workflows -->
+                    <div id="stt-workflows" class="tab-pane">
+                        <div class="diagram-container">
+                            <pre class="mermaid">
+sequenceDiagram
+    사용자->>FastAPI 서버: 1. 대용량 음성 파일 전송 및 변환 요청
+    FastAPI 서버-->>사용자: 2. 요청 접수 알림 (대기 없이 다른 화면 탐색 가능)
+    Note over FastAPI 서버, Whisper 모델: 서버 내부에서 차례대로 백그라운드 변환 시작
+    FastAPI 서버->>Whisper 모델: 3. 음성을 텍스트로 자동 받아쓰기 수행
+    Whisper 모델-->>시각화 대시보드: 4. 변환 결과 및 신뢰도 점수 저장
+    사용자->>시각화 대시보드: 5. 변환된 결과 및 단어 오류율(WER) 차트 확인
+                            </pre>
+                        </div>
+                        <p class="diagram-desc">
+                            <strong>쉽게 이해하는 동작 흐름:</strong> 사용자가 긴 회의나 현장 음성 파일을 제출하면 백그라운드에서 STT 변환이 완료되어, 추후 대시보드에서 전사 텍스트와 정확도를 실시간으로 확인하는 흐름입니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3: AI Platform -->
+            <div class="project-card reveal">
+                <div class="project-card-header">
+                    <div class="project-title-area">
+                        <span class="project-meta-date">2025.04 ~ 2025.12</span>
+                        <h4>3. AI 플랫폼 개발 및 운영 고도화</h4>
+                        <p class="project-summary">이종 AI 모델(vLLM, Ollama, OCR 등)을 매끄럽게 서빙할 수 있도록 단일 게이트웨이로 단일화하고, 비동기 파이프라인과 Prometheus/Grafana 기반 통합 성능 관찰성을 구축했습니다.</p>
+                        <div class="project-tags">
+                            <span class="badge">FastAPI</span>
+                            <span class="badge">vLLM</span>
+                            <span class="badge">Celery</span>
+                            <span class="badge">MinIO</span>
+                            <span class="badge">Grafana / Loki</span>
+                            <span class="badge">Gitea Actions</span>
+                            <span class="badge">PaddleOCR</span>
+                        </div>
+                    </div>
+                    <div class="project-metric-box">
+                        <p class="project-metric-label">통합 서빙 모델 수</p>
+                        <p class="project-metric-value">8종 이상 이종 모델</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Tabs -->
+                <div class="project-tabs">
+                    <button class="tab-btn active" onclick="switchTab(this, 'platform-overview')">
+                        <i data-lucide="info"></i> 개요 및 성과
+                    </button>
+                    <button class="tab-btn" onclick="switchTab(this, 'platform-architecture')">
+                        <i data-lucide="git-fork"></i> 시스템 아키텍처
+                    </button>
+                    <button class="tab-btn" onclick="switchTab(this, 'platform-workflows')">
+                        <i data-lucide="shuffle"></i> 핵심 워크플로우
+                    </button>
+                </div>
+
+                <div class="tab-panes">
+                    <!-- Overview -->
+                    <div id="platform-overview" class="tab-pane active">
+                        <div class="project-details-grid">
+                            <div>
+                                <div class="detail-block">
+                                    <h5><i data-lucide="check-circle-2"></i> 담당 역할 및 수행 업무</h5>
+                                    <ul class="detail-list">
+                                        <li>FastAPI + Celery + Redis + MinIO 기반 비동기 AI 플랫폼 설계</li>
+                                        <li>vLLM, Ollama, PaddleOCR, Tesseract 통합 운영</li>
+                                        <li>vLLM 기반 서빙 최적화를 통해 동시성 및 추론 속도(Latency) 개선</li>
+                                        <li>Gitea Actions 기반 빌드 및 테스트 자동화(CI/CD) 파이프라인 구축</li>
+                                        <li>Loki 기반 구조화 추론 로그 설계 및 Grafana 대시보드 구축</li>
+                                        <li>OCR 표 추출(Table Extraction) 자동화 구현</li>
+                                        <li>CER/WER 및 Tokens/sec 기반 모델 성능 평가 자동화 체계 구축</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="detail-block">
+                                    <h5><i data-lucide="award"></i> 주요 성과지표</h5>
+                                    <ul class="detail-list">
+                                        <li><strong>8종 이상의 상이한 AI 모델들을 하나의 단일 인터페이스로 통합</strong> 운영하여 관리 리소스 절감</li>
+                                        <li>vLLM 도입으로 실시간 LLM 추론 속도 및 동시성 개선</li>
+                                        <li>중앙화 로그 모니터링 구축으로 신속한 인프라 에러 확인 및 안정화</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Architecture -->
+                    <div id="platform-architecture" class="tab-pane">
+                        <div class="diagram-container">
+                            <pre class="mermaid">
+flowchart TD
+    Client[사용자 / 외부 앱] -->|1. AI 연산 요청| Gateway[FastAPI 통합 게이트웨이]
+    
+    subgraph AI_Inference_Engines [AI 모델 추론 엔진 서비스]
+        vLLM[LLM 추론 엔진 - vLLM]
+        Ollama[SLM 추론 엔진 - Ollama]
+        OCR[문서 인식 엔진 - PaddleOCR]
+    end
+    
+    Gateway -->|2. 대형언어 요청 분배| vLLM
+    Gateway -->|3. 단순언어 요청 분배| Ollama
+    Gateway -->|4. 글자 및 표 추출 분배| OCR
+
+    subgraph Monitoring [안정성 모니터링 및 배포]
+        Grafana[Grafana 성능 모니터링]
+        Gitea[Gitea Actions 배포 자동화]
+    end
+    
+    Gateway -.->|실시간 연산 로그 전송| Grafana
+    Gitea -.->|코드 변경 시 자동 배포| Gateway
+                            </pre>
+                        </div>
+                        <p class="diagram-desc">
+                            <strong>쉽게 이해하는 시스템 구조:</strong> AI 모델마다 사용하는 언어와 연산 스펙이 제각각인데, 이를 'FastAPI 통합 게이트웨이'라는 하나의 입구로 정제하여 개발의 편의성을 늘리고 운영 상태를 Grafana 대시보드로 실시간 감시하는 구조입니다.
+                        </p>
+                    </div>
+
+                    <!-- Workflows -->
+                    <div id="platform-workflows" class="tab-pane">
+                        <div class="diagram-container">
+                            <pre class="mermaid">
+sequenceDiagram
+    개발자->>Gitea 저장소: 1. AI 플랫폼 관련 코드 업데이트 제출 (Push)
+    Gitea 저장소->>Gitea Actions (CI/CD): 2. 자동 빌드 및 소스 코드 검증 테스트 실행
+    Gitea Actions (CI/CD)->>운영 서버 (Docker): 3. 안전성 확인 통과 시 무중단 배포 적용
+    운영 서버 (Docker)-->>개발자: 4. 최종 정상 가동 헬스체크 및 배포 완료
+                            </pre>
+                        </div>
+                        <p class="diagram-desc">
+                            <strong>쉽게 이해하는 동작 흐름:</strong> 수작업 배포 시 발생 가능한 실수를 방지하기 위해 개발자가 코드를 공유하면 시스템이 테스트 및 무중단 적용까지 원스톱으로 처리하는 자동 배포 프로세스입니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4: IDP -->
+            <div class="project-card reveal">
+                <div class="project-card-header">
+                    <div class="project-title-area">
+                        <span class="project-meta-date">2026 ~ 현재</span>
+                        <h4>4. 사내 통합 로그인(IDP) 인프라 구축</h4>
+                        <p class="project-summary">사내의 여러 도메인 플랫폼 및 다양한 내부 솔루션 서비스 간의 안전한 싱글사인온(SSO) 환경을 마련하기 위해 표준 인증 흐름을 설계했습니다.</p>
+                        <div class="project-tags">
+                            <span class="badge">ORY Hydra (OAuth2)</span>
+                            <span class="badge">ORY Kratos (OIDC)</span>
+                            <span class="badge">Docker / Infrastructure</span>
+                            <span class="badge">Session Management</span>
+                        </div>
+                    </div>
+                    <div class="project-metric-box">
+                        <p class="project-metric-label">통합 솔루션 보안 표준</p>
+                        <p class="project-metric-value">OAuth2 / OIDC</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Tabs -->
+                <div class="project-tabs">
+                    <button class="tab-btn active" onclick="switchTab(this, 'idp-overview')">
+                        <i data-lucide="info"></i> 개요 및 수행업무
+                    </button>
+                    <button class="tab-btn" onclick="switchTab(this, 'idp-architecture')">
+                        <i data-lucide="git-fork"></i> 시스템 아키텍처
+                    </button>
+                    <button class="tab-btn" onclick="switchTab(this, 'idp-workflows')">
+                        <i data-lucide="shuffle"></i> 핵심 워크플로우
+                    </button>
+                </div>
+
+                <div class="tab-panes">
+                    <!-- Overview -->
+                    <div id="idp-overview" class="tab-pane active">
+                        <div class="project-details-grid">
+                            <div>
+                                <div class="detail-block">
+                                    <h5><i data-lucide="check-circle-2"></i> 담당 역할 및 수행 업무</h5>
+                                    <ul class="detail-list">
+                                        <li>ORY Hydra 및 Kratos 오픈소스를 도입하여 표준화된 사내 통합 인증 시스템 구축</li>
+                                        <li>OAuth2 및 OIDC(OpenID Connect) 규격 프로토콜 기반의 인증 흐름 설계</li>
+                                        <li>사내 웹 서비스(RP) 간 로그인 연동 및 영속 세션 관리 구조 구현</li>
+                                        <li>Docker 기반 자격증명 인프라 운영 및 트러블슈팅 수행</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="detail-block">
+                                    <h5><i data-lucide="award"></i> 주요 성과지표</h5>
+                                    <ul class="detail-list">
+                                        <li>서비스마다 중복 로그인을 해야 했던 복잡한 가정을 <strong>하나의 ID와 패스워드로 통합(SSO) 로그인</strong>하도록 일원화</li>
+                                        <li>글로벌 기업 표준인 OAuth2 및 OIDC를 도입하여 안전한 인증 및 세션 관리 구조 확보</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Architecture -->
+                    <div id="idp-architecture" class="tab-pane">
+                        <div class="diagram-container">
+                            <pre class="mermaid">
+flowchart LR
+    사용자[사용자 브라우저] -->|1. 한 번 로그인 수행| IDP[ORY Kratos/Hydra 통합 로그인 서버]
+    IDP -->|2. 인증 세션 자동 유지| ServiceA[사내 RAG 서비스]
+    IDP -->|3. 인증 세션 자동 유지| ServiceB[STT 품질 시각화 대시보드]
+    IDP -->|4. 인증 세션 자동 유지| ServiceC[사내 기타 솔루션들]
+                            </pre>
+                        </div>
+                        <p class="diagram-desc">
+                            <strong>쉽게 이해하는 시스템 구조:</strong> 사내의 여러 개 플랫폼 솔루션들을 매번 가입하고 로그인할 필요 없이, 공통으로 권한을 인증해 주는 중앙 로그인 시스템을 구축하여 편의성을 하나로 묶어낸 SSO 인프라 구조입니다.
+                        </p>
+                    </div>
+
+                    <!-- Workflows -->
+                    <div id="idp-workflows" class="tab-pane">
+                        <div class="diagram-container">
+                            <pre class="mermaid">
+sequenceDiagram
+    사용자->>사내 웹 서비스: 1. 서비스 접속 후 로그인 클릭
+    사내 웹 서비스->>통합 인증 서버 (ORY): 2. 로그인 프로토콜 위임 요청
+    사용자->>통합 인증 서버 (ORY): 3. 중앙 로그인 창에서 아이디/패스워드 입력
+    통합 인증 서버 (ORY)-->>사내 웹 서비스: 4. 계정 검증 성공 및 안전 토큰(세션) 전달
+    사내 웹 서비스-->>사용자: 5. 로그인 성공 (이후 다른 사내 서비스 접속 시 자동 통과)
+                            </pre>
+                        </div>
+                        <p class="diagram-desc">
+                            <strong>쉽게 이해하는 동작 흐름:</strong> 개별 솔루션들에 자격증명 수치를 전달하지 않고, 중앙 보안 서버에서 안전하게 사용자를 인증한 뒤 다수의 웹 사이트 연동 세션을 일괄 승인하는 통합 흐름입니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research and Publications / Awards & Certifications Section -->
+    <section id="academic">
+        <div class="container">
+            <h2 class="section-title">학술 활동 및 수상 경력</h2>
+            
+            <div class="grid-2">
+                <!-- Research & Publications -->
+                <div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <i data-lucide="file-text" style="color: var(--primary);"></i> 학술 논문 게재
+                    </h3>
+                    
+                    <div class="academic-card reveal">
+                        <div class="academic-header">
+                            <div class="academic-title-area">
+                                <h4>얼굴 영상과 다차원 감정 기반의 텍스트를 이용한 멀티모달 감정인식 시스템</h4>
+                                <p class="academic-pub-meta">KCI 논문 게재 (제1저자)</p>
+                            </div>
+                            <span class="academic-date">2022.12 ~ 2023.03</span>
+                        </div>
+                        <p class="academic-desc">
+                            한 가지 모달리티의 한계를 극복하기 위해 다차원 감정 지표(VAD)를 적용한 BERT 텍스트 모델과 CNN 안면 영상 모델을 융합하는 멀티모달 알고리즘을 개발하였습니다. 기존 단일 감정 분석 성능 대비 약 6%의 성능 향상을 이뤄내어 가치를 인정받았습니다.
+                        </p>
+                        <div class="academic-links">
+                            <a href="https://www.dbpia.co.kr/journal/voisDetail?voisId=VOIS00724969" target="_blank" class="academic-link">
+                                <i data-lucide="external-link"></i> DBpia 논문 링크
+                            </a>
+                            <a href="https://health-coding.tistory.com/74" target="_blank" class="academic-link">
+                                <i data-lucide="link-2"></i> 블로그 상세 정리
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Awards & Certifications -->
+                <div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <i data-lucide="award" style="color: var(--primary);"></i> 수상 및 자격증
+                    </h3>
+                    
+                    <div class="awards-list">
+                        <div class="award-item reveal">
+                            <div class="award-icon"><i data-lucide="trophy"></i></div>
+                            <div class="award-info">
+                                <h5>생성형 AI 챗봇 구현 - 우수 논문상 (은상)</h5>
+                                <p>한국정보기술학회 | 2023.11</p>
+                            </div>
+                        </div>
+
+                        <div class="award-item reveal">
+                            <div class="award-icon"><i data-lucide="trophy"></i></div>
+                            <div class="award-info">
+                                <h5>청년 빅데이터 경진대회 (전기안전공사사장상)</h5>
+                                <p>국민연금공단 | 2023.11</p>
+                            </div>
+                        </div>
+
+                        <div class="award-item reveal">
+                            <div class="award-icon"><i data-lucide="trophy"></i></div>
+                            <div class="award-info">
+                                <h5>공공데이터 활용 창업 경진대회 (우수상)</h5>
+                                <p>전북테크노파크 | 2023.07</p>
+                            </div>
+                        </div>
+
+                        <div class="award-item reveal">
+                            <div class="award-icon"><i data-lucide="trophy"></i></div>
+                            <div class="award-info">
+                                <h5>XAI 이용 BERT 감성인식 - 우수 논문상 (은상)</h5>
+                                <p>한국정보기술학회 | 2023.06</p>
+                            </div>
+                        </div>
+
+                        <div class="award-item reveal">
+                            <div class="award-icon"><i data-lucide="trophy"></i></div>
+                            <div class="award-info">
+                                <h5>다차원 감정인식 멀티모달 - 우수 논문상 (동상)</h5>
+                                <p>한국정보기술학회 | 2022.12</p>
+                            </div>
+                        </div>
+
+                        <div class="award-item reveal">
+                            <div class="award-icon"><i data-lucide="trophy"></i></div>
+                            <div class="award-info">
+                                <h5>공공데이터 활용 창업 경진대회 (특별상)</h5>
+                                <p>전북테크노파크 | 2022.06</p>
+                            </div>
+                        </div>
+
+                        <div class="award-item reveal">
+                            <div class="award-icon"><i data-lucide="award"></i></div>
+                            <div class="award-info">
+                                <h5>정보처리기사 (최종 합격)</h5>
+                                <p>한국산업인력공단 | 2025.12</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 조찬영 (jo chanyoung). All rights reserved.</p>
+            <div class="footer-socials">
+                <a href="mailto:ksnu2001598@gmail.com" title="Email"><i data-lucide="mail"></i></a>
+                <a href="https://health-coding.tistory.com/" target="_blank" title="Blog"><i data-lucide="book-open"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Scroll reveal logic using Intersection Observer
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: Unobserve after revealing
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            reveals.forEach(el => observer.observe(el));
+        });
+
+        // Project Card Tab Switching logic
+        function switchTab(button, tabId) {
+            const projectCard = button.closest('.project-card');
+            
+            // Toggle active buttons
+            const tabButtons = projectCard.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            // Toggle active panes
+            const tabPanes = projectCard.querySelectorAll('.tab-pane');
+            tabPanes.forEach(pane => pane.classList.remove('active'));
+            
+            const activePane = projectCard.querySelector(`#${tabId}`);
+            activePane.classList.add('active');
+
+            // Trigger Mermaid rendering inside the newly visible tab just in case
+            try {
+                mermaid.init(undefined, activePane.querySelectorAll('.mermaid'));
+            } catch (err) {
+                console.error("Mermaid re-init error:", err);
+            }
+        }
+
+        // Sub Workflow Diagram toggling inside STT or AI Platform tabs
+        function switchWorkflow(button, diagramId) {
+            const pane = button.closest('.tab-pane');
+            
+            // Toggle sub diagram buttons
+            const subBtns = pane.querySelectorAll('.diagram-sub-btn');
+            subBtns.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            // Toggle diagram visibility
+            const diagrams = pane.querySelectorAll('.workflow-diagram');
+            diagrams.forEach(diag => diag.style.display = 'none');
+
+            const activeDiag = pane.querySelector(`#${diagramId}`);
+            activeDiag.style.display = 'block';
+
+            // Trigger Mermaid to render the newly visible diagram
+            try {
+                mermaid.init(undefined, activeDiag.querySelectorAll('.mermaid'));
+            } catch (err) {
+                console.error("Mermaid workflow init error:", err);
+            }
+        }
+    </script>
+</body>
+</html>
