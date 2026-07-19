@@ -239,6 +239,44 @@
             flex-shrink: 0;
         }
 
+        /* Enhanced Tech Blog Button */
+        .contact-item.btn-blog {
+            background-color: var(--primary-light);
+            border: 1px dashed var(--primary);
+            color: var(--primary) !important;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(114, 46, 209, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-item.btn-blog:hover {
+            background-color: var(--primary);
+            color: white !important;
+            border-style: solid;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 6px 16px rgba(114, 46, 209, 0.25);
+        }
+
+        .contact-item.btn-blog:hover i {
+            color: white !important;
+        }
+
+        .contact-item.btn-blog .arrow-icon {
+            width: 16px;
+            height: 16px;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .contact-item.btn-blog:hover .arrow-icon {
+            transform: translate(2px, -2px);
+            opacity: 1;
+        }
+
         /* About / Key Achievements */
         .achievement-highlight {
             background-color: var(--primary-light);
@@ -452,64 +490,31 @@
             color: var(--primary);
         }
 
-        /* Tabs Navigation inside Project Cards */
-        .project-tabs {
+        /* Project Content Sections (replacing tabs for print-friendly inline view) */
+        .project-sections {
             display: flex;
-            background-color: var(--bg-sub);
-            border-bottom: 1px solid var(--border);
-            padding: 0 1.5rem;
+            flex-direction: column;
         }
 
-        .tab-btn {
-            padding: 1rem 1.5rem;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--text-sub);
-            background: none;
-            border: none;
-            border-bottom: 2px solid transparent;
-            cursor: pointer;
-            transition: var(--transition);
+        .project-section {
+            padding: 2.25rem 2.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .project-section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
 
-        .tab-btn:hover {
+        .project-section-title i {
+            width: 18px;
+            height: 18px;
             color: var(--primary);
-        }
-
-        .tab-btn.active {
-            color: var(--primary);
-            border-bottom-color: var(--primary);
-        }
-
-        .tab-btn i {
-            width: 16px;
-            height: 16px;
-        }
-
-        /* Tab Content Styling with height transition helper */
-        .tab-panes {
-            position: relative;
-        }
-
-        .tab-pane {
-            /* We use physical visibility hide to allow Mermaid to render size in the DOM */
-            height: 0;
-            overflow: hidden;
-            opacity: 0;
-            pointer-events: none;
-            padding: 0;
-            transition: opacity 0.25s ease;
-        }
-
-        .tab-pane.active {
-            height: auto;
-            overflow: visible;
-            opacity: 1;
-            pointer-events: auto;
-            padding: 2rem;
         }
 
         /* Detail lists inside Overview Tab */
@@ -827,23 +832,12 @@
             .project-card-header {
                 padding: 1.5rem !important;
             }
-            .tab-pane {
-                height: auto !important;
-                overflow: visible !important;
-                opacity: 1 !important;
+            .project-section {
                 padding: 1.5rem !important;
+                page-break-inside: avoid;
             }
-            /* Show all tabs in print */
-            .tab-pane:not(.active) {
-                display: block !important;
-                border-top: 1px solid #eee;
-            }
-            .tab-pane h5 {
+            .project-section-title {
                 margin-top: 1rem;
-            }
-            /* Hide architecture diagrams in print to save space, but show text details */
-            .tab-pane[id$="-architecture"], .tab-pane[id$="-workflows"] {
-                display: none !important;
             }
             .project-details-grid {
                 grid-template-columns: 1fr !important;
@@ -880,13 +874,16 @@
                         <i data-lucide="phone"></i>
                         <span>+82 10-6671-2879</span>
                     </div>
-                    <div class="contact-item">
-                        <i data-lucide="book-open"></i>
-                        <a href="https://health-coding.tistory.com/" target="_blank">기술 블로그</a>
-                    </div>
+                    <a href="https://health-coding.tistory.com/" target="_blank" class="contact-item btn-blog" title="조찬영 기술 블로그 방문하기">
+                        <span style="display: flex; align-items: center; gap: 0.75rem;">
+                            <i data-lucide="book-open"></i>
+                            <span>기술 블로그 방문하기</span>
+                        </span>
+                        <i data-lucide="arrow-up-right" class="arrow-icon"></i>
+                    </a>
                     <div class="contact-item">
                         <i data-lucide="graduation-cap"></i>
-                        <span>국립군산대학교 소프트웨어학과 (3.9/4.5)</span>
+                        <span>국립군산대학교 소프트웨어학과</span>
                     </div>
                 </div>
             </div>
@@ -999,22 +996,10 @@
                     </div>
                 </div>
 
-                <!-- Interactive Tabs -->
-                <div class="project-tabs">
-                    <button class="tab-btn active" onclick="switchTab(this, 'rag-overview')">
-                        <i data-lucide="info"></i> 개요 및 성과
-                    </button>
-                    <button class="tab-btn" onclick="switchTab(this, 'rag-architecture')">
-                        <i data-lucide="git-fork"></i> 시스템 아키텍처
-                    </button>
-                    <button class="tab-btn" onclick="switchTab(this, 'rag-workflows')">
-                        <i data-lucide="shuffle"></i> 핵심 워크플로우
-                    </button>
-                </div>
-
-                <div class="tab-panes">
+                <div class="project-sections">
                     <!-- Overview -->
-                    <div id="rag-overview" class="tab-pane active">
+                    <div class="project-section">
+                        <h5 class="project-section-title"><i data-lucide="info"></i> 개요 및 성과</h5>
                         <div class="project-details-grid">
                             <div>
                                 <div class="detail-block">
@@ -1042,7 +1027,8 @@
                     </div>
 
                     <!-- Architecture -->
-                    <div id="rag-architecture" class="tab-pane">
+                    <div class="project-section">
+                        <h5 class="project-section-title"><i data-lucide="git-fork"></i> 시스템 아키텍처</h5>
                         <div class="diagram-container">
                             <pre class="mermaid">
 flowchart LR
@@ -1058,7 +1044,8 @@ flowchart LR
                     </div>
 
                     <!-- Workflows -->
-                    <div id="rag-workflows" class="tab-pane">
+                    <div class="project-section">
+                        <h5 class="project-section-title"><i data-lucide="shuffle"></i> 핵심 워크플로우</h5>
                         <div class="diagram-container">
                             <pre class="mermaid">
 sequenceDiagram
@@ -1097,22 +1084,10 @@ sequenceDiagram
                     </div>
                 </div>
 
-                <!-- Interactive Tabs -->
-                <div class="project-tabs">
-                    <button class="tab-btn active" onclick="switchTab(this, 'stt-overview')">
-                        <i data-lucide="info"></i> 개요 및 성과
-                    </button>
-                    <button class="tab-btn" onclick="switchTab(this, 'stt-architecture')">
-                        <i data-lucide="git-fork"></i> 시스템 아키텍처
-                    </button>
-                    <button class="tab-btn" onclick="switchTab(this, 'stt-workflows')">
-                        <i data-lucide="shuffle"></i> 핵심 워크플로우
-                    </button>
-                </div>
-
-                <div class="tab-panes">
+                <div class="project-sections">
                     <!-- Overview -->
-                    <div id="stt-overview" class="tab-pane active">
+                    <div class="project-section">
+                        <h5 class="project-section-title"><i data-lucide="info"></i> 개요 및 성과</h5>
                         <div class="project-details-grid">
                             <div>
                                 <div class="detail-block">
@@ -1140,7 +1115,8 @@ sequenceDiagram
                     </div>
 
                     <!-- Architecture -->
-                    <div id="stt-architecture" class="tab-pane">
+                    <div class="project-section">
+                        <h5 class="project-section-title"><i data-lucide="git-fork"></i> 시스템 아키텍처</h5>
                         <div class="diagram-container">
                             <pre class="mermaid">
 flowchart TD
@@ -1189,7 +1165,8 @@ flowchart TD
                     </div>
 
                     <!-- Workflows -->
-                    <div id="stt-workflows" class="tab-pane">
+                    <div class="project-section">
+                        <h5 class="project-section-title"><i data-lucide="shuffle"></i> 핵심 워크플로우</h5>
                         <div class="diagram-container">
                             <pre class="mermaid">
 sequenceDiagram
@@ -1214,7 +1191,7 @@ sequenceDiagram
                     <div class="project-title-area">
                         <span class="project-meta-date">2025.04 ~ 2025.12</span>
                         <h4>3. AI 플랫폼 개발 및 운영 고도화</h4>
-                        <p class="project-summary">이종 AI 모델(vLLM, Ollama, OCR 등)을 매끄럽게 서빙할 수 있도록 단일 게이트웨이로 단일화하고, 비동기 파이프라인과 Prometheus/Grafana 기반 통합 성능 관찰성을 구축했습니다.</p>
+                        <p class="project-summary">이종 AI 모델(Ollama에서 전환한 vLLM, OCR 등)을 매끄럽게 서빙할 수 있도록 게이트웨이로 단일화하고, 비동기 파이프라인과 Prometheus/Grafana 기반 통합 성능 관찰성을 구축했습니다.</p>
                         <div class="project-tags">
                             <span class="badge">FastAPI</span>
                             <span class="badge">vLLM</span>
@@ -1231,29 +1208,17 @@ sequenceDiagram
                     </div>
                 </div>
 
-                <!-- Interactive Tabs -->
-                <div class="project-tabs">
-                    <button class="tab-btn active" onclick="switchTab(this, 'platform-overview')">
-                        <i data-lucide="info"></i> 개요 및 성과
-                    </button>
-                    <button class="tab-btn" onclick="switchTab(this, 'platform-architecture')">
-                        <i data-lucide="git-fork"></i> 시스템 아키텍처
-                    </button>
-                    <button class="tab-btn" onclick="switchTab(this, 'platform-workflows')">
-                        <i data-lucide="shuffle"></i> 핵심 워크플로우
-                    </button>
-                </div>
-
-                <div class="tab-panes">
+                <div class="project-sections">
                     <!-- Overview -->
-                    <div id="platform-overview" class="tab-pane active">
+                    <div class="project-section">
+                        <h5 class="project-section-title"><i data-lucide="info"></i> 개요 및 성과</h5>
                         <div class="project-details-grid">
                             <div>
                                 <div class="detail-block">
                                     <h5><i data-lucide="check-circle-2"></i> 담당 역할 및 수행 업무</h5>
                                     <ul class="detail-list">
                                         <li>FastAPI + Celery + Redis + MinIO 기반 비동기 AI 플랫폼 설계</li>
-                                        <li>vLLM, Ollama, PaddleOCR, Tesseract 통합 운영</li>
+                                        <li>Ollama에서 vLLM으로의 성공적 마이그레이션 및 이종 모델(PaddleOCR, Tesseract 등) 통합 운영</li>
                                         <li>vLLM 기반 서빙 최적화를 통해 동시성 및 추론 속도(Latency) 개선</li>
                                         <li>Gitea Actions 기반 빌드 및 테스트 자동화(CI/CD) 파이프라인 구축</li>
                                         <li>Loki 기반 구조화 추론 로그 설계 및 Grafana 대시보드 구축</li>
@@ -1276,21 +1241,20 @@ sequenceDiagram
                     </div>
 
                     <!-- Architecture -->
-                    <div id="platform-architecture" class="tab-pane">
+                    <div class="project-section">
+                        <h5 class="project-section-title"><i data-lucide="git-fork"></i> 시스템 아키텍처</h5>
                         <div class="diagram-container">
                             <pre class="mermaid">
 flowchart TD
     Client[사용자 / 외부 앱] -->|1. AI 연산 요청| Gateway[FastAPI 통합 게이트웨이]
     
     subgraph AI_Inference_Engines [AI 모델 추론 엔진 서비스]
-        vLLM[LLM 추론 엔진 - vLLM]
-        Ollama[SLM 추론 엔진 - Ollama]
+        vLLM["LLM 추론 엔진 - vLLM<br>(기존 Ollama에서 전환 완료)"]
         OCR[문서 인식 엔진 - PaddleOCR]
     end
     
-    Gateway -->|2. 대형언어 요청 분배| vLLM
-    Gateway -->|3. 단순언어 요청 분배| Ollama
-    Gateway -->|4. 글자 및 표 추출 분배| OCR
+    Gateway -->|2. LLM 추론 요청 분배| vLLM
+    Gateway -->|3. 글자 및 표 추출 분배| OCR
 
     subgraph Monitoring [안정성 모니터링 및 배포]
         Grafana[Grafana 성능 모니터링]
@@ -1307,7 +1271,8 @@ flowchart TD
                     </div>
 
                     <!-- Workflows -->
-                    <div id="platform-workflows" class="tab-pane">
+                    <div class="project-section">
+                        <h5 class="project-section-title"><i data-lucide="shuffle"></i> 핵심 워크플로우</h5>
                         <div class="diagram-container">
                             <pre class="mermaid">
 sequenceDiagram
@@ -1344,22 +1309,10 @@ sequenceDiagram
                     </div>
                 </div>
 
-                <!-- Interactive Tabs -->
-                <div class="project-tabs">
-                    <button class="tab-btn active" onclick="switchTab(this, 'idp-overview')">
-                        <i data-lucide="info"></i> 개요 및 수행업무
-                    </button>
-                    <button class="tab-btn" onclick="switchTab(this, 'idp-architecture')">
-                        <i data-lucide="git-fork"></i> 시스템 아키텍처
-                    </button>
-                    <button class="tab-btn" onclick="switchTab(this, 'idp-workflows')">
-                        <i data-lucide="shuffle"></i> 핵심 워크플로우
-                    </button>
-                </div>
-
-                <div class="tab-panes">
+                <div class="project-sections">
                     <!-- Overview -->
-                    <div id="idp-overview" class="tab-pane active">
+                    <div class="project-section">
+                        <h5 class="project-section-title"><i data-lucide="info"></i> 개요 및 수행업무</h5>
                         <div class="project-details-grid">
                             <div>
                                 <div class="detail-block">
@@ -1385,14 +1338,13 @@ sequenceDiagram
                     </div>
 
                     <!-- Architecture -->
-                    <div id="idp-architecture" class="tab-pane">
+                    <div class="project-section">
+                        <h5 class="project-section-title"><i data-lucide="git-fork"></i> 시스템 아키텍처</h5>
                         <div class="diagram-container">
                             <pre class="mermaid">
 flowchart LR
     사용자[사용자 브라우저] -->|1. 한 번 로그인 수행| IDP[ORY Kratos/Hydra 통합 로그인 서버]
-    IDP -->|2. 인증 세션 자동 유지| ServiceA[사내 RAG 서비스]
-    IDP -->|3. 인증 세션 자동 유지| ServiceB[STT 품질 시각화 대시보드]
-    IDP -->|4. 인증 세션 자동 유지| ServiceC[사내 기타 솔루션들]
+    IDP -->|2. 인증 세션 자동 유지| ServiceA[연동된 사내 플랫폼 및 웹 서비스들]
                             </pre>
                         </div>
                         <p class="diagram-desc">
@@ -1401,7 +1353,8 @@ flowchart LR
                     </div>
 
                     <!-- Workflows -->
-                    <div id="idp-workflows" class="tab-pane">
+                    <div class="project-section">
+                        <h5 class="project-section-title"><i data-lucide="shuffle"></i> 핵심 워크플로우</h5>
                         <div class="diagram-container">
                             <pre class="mermaid">
 sequenceDiagram
@@ -1558,54 +1511,6 @@ sequenceDiagram
 
             reveals.forEach(el => observer.observe(el));
         });
-
-        // Project Card Tab Switching logic
-        function switchTab(button, tabId) {
-            const projectCard = button.closest('.project-card');
-            
-            // Toggle active buttons
-            const tabButtons = projectCard.querySelectorAll('.tab-btn');
-            tabButtons.forEach(btn => btn.classList.remove('active'));
-            button.classList.add('active');
-
-            // Toggle active panes
-            const tabPanes = projectCard.querySelectorAll('.tab-pane');
-            tabPanes.forEach(pane => pane.classList.remove('active'));
-            
-            const activePane = projectCard.querySelector(`#${tabId}`);
-            activePane.classList.add('active');
-
-            // Trigger Mermaid rendering inside the newly visible tab just in case
-            try {
-                mermaid.init(undefined, activePane.querySelectorAll('.mermaid'));
-            } catch (err) {
-                console.error("Mermaid re-init error:", err);
-            }
-        }
-
-        // Sub Workflow Diagram toggling inside STT or AI Platform tabs
-        function switchWorkflow(button, diagramId) {
-            const pane = button.closest('.tab-pane');
-            
-            // Toggle sub diagram buttons
-            const subBtns = pane.querySelectorAll('.diagram-sub-btn');
-            subBtns.forEach(btn => btn.classList.remove('active'));
-            button.classList.add('active');
-
-            // Toggle diagram visibility
-            const diagrams = pane.querySelectorAll('.workflow-diagram');
-            diagrams.forEach(diag => diag.style.display = 'none');
-
-            const activeDiag = pane.querySelector(`#${diagramId}`);
-            activeDiag.style.display = 'block';
-
-            // Trigger Mermaid to render the newly visible diagram
-            try {
-                mermaid.init(undefined, activeDiag.querySelectorAll('.mermaid'));
-            } catch (err) {
-                console.error("Mermaid workflow init error:", err);
-            }
-        }
     </script>
 </body>
 </html>
