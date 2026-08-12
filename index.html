@@ -374,6 +374,18 @@
         }
 
         /* Experience Timeline & Projects */
+        #experience .container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        #experience .section-title { order: 0; align-self: flex-start; }
+        #experience .company-header { order: 1; }
+        #experience .project-sso { order: 2; }
+        #experience .project-platform { order: 3; }
+        #experience .project-stt { order: 4; }
+        #experience .project-rag { order: 5; }
+
         .company-header {
             margin-bottom: 3rem;
             display: flex;
@@ -801,23 +813,38 @@
             .company-period { text-align: left; }
         }
 
-        /* Print Styles - Elegant single/multi-page print formats */
-        @media print {
+        /* The compact PDF version does not contain the repeated workflow pages. */
+        .project-section.workflow {
+            display: none;
+        }
+
+        /* PDF-aligned document view: desktop and print share the same compact version. */
+        @media print, screen and (min-width: 769px) {
+            @page {
+                size: A4;
+                margin: 12mm;
+            }
             .btn-print-floating, .tab-btn, .diagram-selector, .academic-links {
                 display: none !important;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
             }
             body {
                 background-color: white !important;
                 color: black !important;
-                font-size: 10pt !important;
+                font-size: 8.5pt !important;
             }
             section {
-                padding: 2rem 0 !important;
-                page-break-inside: avoid;
+                padding: 0.75rem 0 !important;
+                break-inside: auto;
+                page-break-inside: auto;
                 border-bottom: 1px solid #ddd !important;
             }
             #hero {
                 padding-top: 0 !important;
+                padding-bottom: 0.75rem !important;
             }
             .container {
                 max-width: 100% !important;
@@ -826,25 +853,231 @@
             .project-card {
                 border: 1px solid #ddd !important;
                 box-shadow: none !important;
-                margin-bottom: 2rem !important;
-                page-break-inside: avoid;
+                margin-bottom: 1rem !important;
+                break-inside: auto;
+                page-break-inside: auto;
+            }
+            .project-platform,
+            .project-stt,
+            .project-rag {
+                break-before: page;
+                page-break-before: always;
+            }
+            #academic {
+                break-before: page;
+                page-break-before: always;
             }
             .project-card-header {
-                padding: 1.5rem !important;
+                padding: 1rem !important;
+                break-after: avoid;
+                page-break-after: avoid;
+                flex-direction: row !important;
+                gap: 0.75rem !important;
             }
             .project-section {
-                padding: 1.5rem !important;
-                page-break-inside: avoid;
+                padding: 1rem !important;
+                break-inside: auto;
+                page-break-inside: auto;
             }
             .project-section-title {
-                margin-top: 1rem;
+                margin-top: 0;
+                margin-bottom: 0.5rem;
             }
             .project-details-grid {
-                grid-template-columns: 1fr !important;
-                gap: 1rem !important;
+                grid-template-columns: 1.2fr 0.8fr !important;
+                gap: 0.75rem !important;
+            }
+            .diagram-container,
+            .achievement-card,
+            .academic-card,
+            .award-item {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .project-section.workflow {
+                display: none !important;
+            }
+            .diagram-container {
+                padding: 0.5rem !important;
+                margin-bottom: 0.5rem !important;
+            }
+            .diagram-container svg {
+                max-height: 95mm !important;
+                width: auto !important;
+                max-width: 100% !important;
+            }
+            .section-title {
+                margin-bottom: 0.85rem !important;
+                font-size: 1.45rem !important;
+            }
+            .hero-wrapper {
+                text-align: left !important;
+            }
+            .hero-title {
+                font-size: 2.35rem !important;
+                margin-bottom: 0.5rem !important;
+            }
+            .hero-title-sub {
+                font-size: 0.85rem !important;
+                margin-bottom: 0.25rem !important;
+            }
+            .hero-desc {
+                font-size: 0.9rem !important;
+                margin: 0 0 0.75rem !important;
+                max-width: none !important;
+            }
+            .contact-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 0.5rem !important;
+                max-width: none !important;
+            }
+            .contact-item {
+                padding: 0.45rem 0.65rem !important;
+                font-size: 0.8rem !important;
+            }
+            .achievement-highlight {
+                padding: 0.75rem !important;
+                margin-bottom: 0.75rem !important;
+            }
+            .achievements-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 0.6rem !important;
+            }
+            .achievement-card {
+                padding: 0.75rem !important;
+            }
+            .achievement-icon {
+                width: 28px !important;
+                height: 28px !important;
+                margin-bottom: 0.4rem !important;
+            }
+            .achievement-card h4 {
+                font-size: 0.9rem !important;
+                margin-bottom: 0.25rem !important;
+            }
+            .achievement-card p,
+            .achievement-highlight p {
+                font-size: 0.75rem !important;
+                line-height: 1.45 !important;
+            }
+            .grid-2 {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 0.65rem !important;
+            }
+            .skills-category {
+                padding: 0.65rem !important;
+            }
+            .skills-category h3 {
+                font-size: 0.85rem !important;
+                margin-bottom: 0.45rem !important;
+                padding-bottom: 0.35rem !important;
+            }
+            .skills-list {
+                gap: 0.3rem !important;
+            }
+            .badge {
+                font-size: 0.66rem !important;
+                padding: 0.16rem 0.42rem !important;
+            }
+            .company-header {
+                flex-direction: row !important;
+                margin-bottom: 0.8rem !important;
+                padding-bottom: 0.55rem !important;
+            }
+            .company-title h3 {
+                font-size: 1.25rem !important;
+            }
+            .company-title p,
+            .company-period {
+                font-size: 0.75rem !important;
+            }
+            .project-card h4 {
+                font-size: 1.15rem !important;
+                margin-bottom: 0.35rem !important;
+            }
+            .project-summary {
+                font-size: 0.78rem !important;
+                margin-bottom: 0.45rem !important;
+            }
+            .project-meta-date {
+                font-size: 0.7rem !important;
+                margin-bottom: 0.25rem !important;
+            }
+            .project-metric-box {
+                width: auto !important;
+                min-width: 155px !important;
+                text-align: right !important;
+                padding: 0.65rem !important;
+            }
+            .project-metric-value {
+                font-size: 1rem !important;
+            }
+            .detail-block {
+                margin-bottom: 0.5rem !important;
+            }
+            .detail-block h5 {
+                font-size: 0.82rem !important;
+                margin-bottom: 0.35rem !important;
+            }
+            .detail-list {
+                padding-left: 0.9rem !important;
+            }
+            .detail-list li {
+                font-size: 0.72rem !important;
+                line-height: 1.45 !important;
+                margin-bottom: 0.2rem !important;
+            }
+            .diagram-desc {
+                font-size: 0.68rem !important;
+                padding: 0.5rem 0.65rem !important;
             }
             .awards-list {
                 grid-template-columns: 1fr 1fr !important;
+                gap: 0.45rem !important;
+            }
+            .academic-card,
+            .award-item {
+                padding: 0.65rem !important;
+            }
+            .academic-desc,
+            .award-info h5 {
+                font-size: 0.72rem !important;
+            }
+            .award-info p {
+                font-size: 0.65rem !important;
+            }
+            footer {
+                padding: 1rem 0 !important;
+            }
+        }
+
+        /* On desktop, present the same content version as the six-page PDF. */
+        @media screen and (min-width: 769px) {
+            html {
+                background: #e5e7eb;
+            }
+            body {
+                width: min(1100px, calc(100% - 32px));
+                margin: 24px auto;
+                padding: 42px 48px;
+                background: #fff !important;
+                box-shadow: 0 12px 36px rgba(15, 23, 42, 0.14);
+            }
+            .btn-print-floating {
+                display: inline-flex !important;
+            }
+            #experience {
+                margin-top: 3rem !important;
+                padding-top: 2rem !important;
+                border-top: 8px solid #e5e7eb !important;
+            }
+            #experience .project-platform,
+            #experience .project-stt,
+            #experience .project-rag,
+            #academic {
+                margin-top: 3rem !important;
+                padding-top: 2rem !important;
+                border-top: 8px solid #e5e7eb !important;
             }
         }
     </style>
@@ -860,10 +1093,10 @@
     <section id="hero">
         <div class="container hero-wrapper">
             <div class="hero-content">
-                <p class="hero-title-sub">AI & MLOps Engineer</p>
+                <p class="hero-title-sub">AI Engineer</p>
                 <h1 class="hero-title">조찬영입니다.</h1>
                 <p class="hero-desc">
-                    LLM/STT/OCR 모델의 서빙 파이프라인 설계부터 비동기 처리 최적화, 사내 통합 로그인(OIDC) 인프라 구축, 관찰성 확보까지 경험을 보유한 AI 엔지니어입니다.
+                    RAG·STT·OCR·LLM을 실제 서비스로 연결하고, 통합 서빙·평가 자동화·CI/CD·관찰성까지 구축해 온 AI Engineer입니다.
                 </p>
                 <div class="contact-grid">
                     <div class="contact-item">
@@ -896,8 +1129,8 @@
             <h2 class="section-title">핵심 성과 요약</h2>
             
             <div class="achievement-highlight">
-                <h3>인프라 고도화 및 최적화</h3>
-                <p>다양한 AI 서빙 환경을 Docker, Celery, Grafana 기반으로 구축하고 배포 자동화 파이프라인과 실시간 모니터링 대시보드를 설계했습니다.</p>
+                <h3>모델을 운영 가능한 서비스로 연결합니다</h3>
+                <p>모델별로 파편화된 인터페이스, 장시간 작업의 타임아웃, 측정 기준 부재, 블랙박스 운영 문제를 API·작업 큐·평가·배포·모니터링 체계로 해결해 왔습니다.</p>
             </div>
 
             <div class="achievements-grid">
@@ -905,32 +1138,32 @@
                     <div class="achievement-icon">
                         <i data-lucide="zap"></i>
                     </div>
-                    <h4>서빙 엔진 vLLM 전환 및 최적화</h4>
-                    <p>Ollama에서 vLLM으로 LLM 서빙 엔진을 전격 전환하여, 동시 추론 처리 속도(Latency)와 처리량(Tokens/sec)을 혁신적으로 개선하였습니다.</p>
+                    <h4>8종 이상 AI 모델 통합</h4>
+                    <p>vLLM, Ollama, PaddleOCR, Tesseract 등 서로 다른 모델을 FastAPI 기반 단일 인터페이스로 통합 운영했습니다.</p>
                 </div>
 
                 <div class="achievement-card reveal">
                     <div class="achievement-icon">
                         <i data-lucide="activity"></i>
                     </div>
-                    <h4>관찰성(Observability) 인프라 구축</h4>
-                    <p>Prometheus, Loki, Grafana를 통합하여 LLM API Gateway 및 Celery 비동기 타스크의 성능 메트릭과 구조화 로그 분석 환경을 설계하고 구축하였습니다.</p>
+                    <h4>LLM 처리량 약 2.5배 향상</h4>
+                    <p>Ollama에서 vLLM으로 전환하고, 사내 운영 환경의 부하 테스트에서 단위 시간당 처리량을 개선했습니다.</p>
                 </div>
 
                 <div class="achievement-card reveal">
                     <div class="achievement-icon">
                         <i data-lucide="mic"></i>
                     </div>
-                    <h4>STT 병렬 처리 파이프라인 설계</h4>
-                    <p>Whisper 모델 기반의 대용량 음성 처리를 구현하기 위해 Celery 비동기 작업 큐와 MinIO 오브젝트 스토리지를 도입하여 파이프라인 데이터 처리의 안정성을 대폭 확보했습니다.</p>
+                    <h4>RAG 검색 품질 약 40% 향상</h4>
+                    <p>동일 도메인 QA·Top-K 평가 절차에서 Hybrid Search와 Reranker를 적용해 단순 키워드 검색 대비 자체 Retrieval Accuracy를 개선했습니다.</p>
                 </div>
 
                 <div class="achievement-card reveal">
                     <div class="achievement-icon">
                         <i data-lucide="eye"></i>
                     </div>
-                    <h4>PaddleOCR 및 VLM 기반 지능형 OCR</h4>
-                    <p>PaddleOCR 및 표 추출(Table Extraction) 알고리즘을 설계하고 Gitea Actions 기반 CI/CD 테스트 환경을 구축하여 문서 테이블 구조 복원 정확도를 대폭 향상했습니다.</p>
+                    <h4>도메인 STT WER 10% 미만</h4>
+                    <p>정답 전사문이 있는 내부 평가셋에 동일 WER 산식을 적용해 Whisper 모델·특화 어휘집 조합을 비교했습니다.</p>
                 </div>
             </div>
         </div>
@@ -940,18 +1173,30 @@
     <section id="skills">
         <div class="container">
             <h2 class="section-title">기술 스택</h2>
-            <div class="skills-category reveal" style="background-color: var(--bg-sub); border-radius: 12px; padding: 2.5rem; border: 1px solid var(--border); text-align: center;">
-                <div class="skills-list" style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;">
-                    <span class="badge primary" style="font-size: 1rem; padding: 0.5rem 1.25rem;">Python</span>
-                    <span class="badge primary" style="font-size: 1rem; padding: 0.5rem 1.25rem;">FastAPI</span>
-                    <span class="badge primary" style="font-size: 1rem; padding: 0.5rem 1.25rem;">Celery</span>
-                    <span class="badge primary" style="font-size: 1rem; padding: 0.5rem 1.25rem;">Redis</span>
-                    <span class="badge primary" style="font-size: 1rem; padding: 0.5rem 1.25rem;">Docker</span>
-                    <span class="badge primary" style="font-size: 1rem; padding: 0.5rem 1.25rem;">Grafana</span>
-                    <span class="badge primary" style="font-size: 1rem; padding: 0.5rem 1.25rem;">Gitea Actions (CI/CD)</span>
-                    <span class="badge primary" style="font-size: 1rem; padding: 0.5rem 1.25rem;">Linux / Ubuntu</span>
-                    <span class="badge primary" style="font-size: 1rem; padding: 0.5rem 1.25rem;">RAG</span>
-                    <span class="badge primary" style="font-size: 1rem; padding: 0.5rem 1.25rem;">NLP</span>
+            <div class="grid-2">
+                <div class="skills-category reveal">
+                    <h3><i data-lucide="cpu"></i> AI Serving &amp; Retrieval</h3>
+                    <div class="skills-list">
+                        <span class="badge primary">vLLM</span><span class="badge primary">Whisper</span><span class="badge primary">PaddleOCR</span><span class="badge primary">Tesseract</span><span class="badge primary">Milvus</span><span class="badge primary">RAG</span><span class="badge primary">Reranker</span>
+                    </div>
+                </div>
+                <div class="skills-category reveal">
+                    <h3><i data-lucide="server"></i> Backend &amp; Data</h3>
+                    <div class="skills-list">
+                        <span class="badge primary">Python</span><span class="badge primary">FastAPI</span><span class="badge primary">Celery</span><span class="badge primary">Redis</span><span class="badge primary">MinIO</span>
+                    </div>
+                </div>
+                <div class="skills-category reveal">
+                    <h3><i data-lucide="activity"></i> MLOps &amp; Observability</h3>
+                    <div class="skills-list">
+                        <span class="badge primary">Docker</span><span class="badge primary">Gitea Actions</span><span class="badge primary">Pytest</span><span class="badge primary">Ruff</span><span class="badge primary">Prometheus</span><span class="badge primary">Loki</span><span class="badge primary">Grafana</span>
+                    </div>
+                </div>
+                <div class="skills-category reveal">
+                    <h3><i data-lucide="shield-check"></i> Identity</h3>
+                    <div class="skills-list">
+                        <span class="badge primary">Ory Hydra</span><span class="badge primary">Ory Kratos</span><span class="badge primary">OAuth2</span><span class="badge primary">OpenID Connect</span><span class="badge primary">SSO</span><span class="badge primary">ReBAC</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -973,13 +1218,13 @@
                 </div>
             </div>
 
-            <!-- Project 1: RAG -->
-            <div class="project-card reveal">
+            <!-- Project 4: RAG -->
+            <div class="project-card reveal project-rag">
                 <div class="project-card-header">
                     <div class="project-title-area">
                         <span class="project-meta-date">2024.08 ~ 2025.04</span>
-                        <h4>1. RAG 기반 건설 문서 검색 시스템 구축 및 고도화</h4>
-                        <p class="project-summary">사내에서 방대하게 활용되는 도메인 건설 문서를 정확하게 찾아주는 스마트 검색 파이프라인을 구축하고 성능을 검증했습니다.</p>
+                        <h4>4. RAG 기반 건설 문서 검색 시스템 구축 및 고도화</h4>
+                        <p class="project-summary">건설 도메인 문서의 검색 품질을 높이기 위해 Hybrid Search와 Reranker를 적용하고, 검색 파라미터를 반복 가능한 방식으로 비교하는 평가 체계를 구축했습니다.</p>
                         <div class="project-tags">
                             <span class="badge">Python</span>
                             <span class="badge">FastAPI</span>
@@ -991,8 +1236,8 @@
                         </div>
                     </div>
                     <div class="project-metric-box">
-                        <p class="project-metric-label">검색 정확도 향상</p>
-                        <p class="project-metric-value">+40% (키워드 대비)</p>
+                        <p class="project-metric-label">동일 QA·Top-K 내부 평가</p>
+                        <p class="project-metric-value">검색 품질 약 +40%</p>
                     </div>
                 </div>
 
@@ -1006,11 +1251,11 @@
                                     <h5><i data-lucide="check-circle-2"></i> 담당 역할 및 수행 업무</h5>
                                     <ul class="detail-list">
                                         <li>FastAPI + Milvus 기반 사내 문서 검색용 RAG 시스템 구축</li>
-                                        <li>BM25(키워드 검색) 및 Dense Retrieval(의미 검색) 기반의 Hybrid Search 구조 설계</li>
-                                        <li>Reranker 적용을 통한 검색 품질 개선</li>
-                                        <li>QA 데이터셋 구축 및 검색 정확도(Retrieval Accuracy) 기반 자체 평가 체계 설계</li>
+                                        <li>전문용어의 정확 일치와 문맥 유사성을 함께 반영하도록 BM25와 Dense Retrieval 기반 Hybrid Search 설계</li>
+                                        <li>1차 검색 후보에 Cross-Encoder Reranker를 적용해 연산 범위를 제한하면서 문맥 적합도 재정렬</li>
+                                        <li>상위 검색 결과의 정답 근거 포함 여부를 측정하는 Retrieval Accuracy 기반 자체 평가 체계 설계</li>
                                         <li>청킹 전략·임베딩 모델·Top-K 실험 자동화 프레임워크 개발</li>
-                                        <li>최신 LLM/SLM Docker 기반 PoC 수행 (DeepSeek R1, Phi-4)</li>
+                                        <li>DeepSeek R1, Phi-4 등 LLM/SLM의 Docker 기반 PoC 수행</li>
                                     </ul>
                                 </div>
                             </div>
@@ -1018,8 +1263,8 @@
                                 <div class="detail-block">
                                     <h5><i data-lucide="award"></i> 주요 성과지표</h5>
                                     <ul class="detail-list">
-                                        <li>단순 키워드 검색 대비 하이브리드 검색 및 리랭킹 적용으로 <strong>검색 정확도 약 40% 향상</strong></li>
-                                        <li>실제 도메인 검증 데이터셋 도입으로 검색 성능 최적화 조합 도출</li>
+                                        <li>동일 도메인 QA 평가셋·Top-K 평가 절차에서 단순 키워드 검색 대비 <strong>자체 Retrieval Accuracy 약 40% 향상</strong></li>
+                                        <li>청킹·오버랩·임베딩·Top-K 조합을 같은 절차로 비교해 파라미터 선정 과정 자동화</li>
                                     </ul>
                                 </div>
                             </div>
@@ -1032,19 +1277,27 @@
                         <div class="diagram-container">
                             <pre class="mermaid">
 flowchart LR
-    사용자[사용자/웹 앱] -->|1. 건설 문서 질문| API[FastAPI 검색 엔진]
-    API -->|2. 형태소 & 벡터 병렬 검색| DB[(Milvus / BM25 데이터베이스)]
-    API -->|3. 문맥 기반 답변 생성| LLM[DeepSeek / Phi-4 AI 모델]
-    LLM -->|4. 출처 포함 최종 답변| 사용자
+    문서[건설 문서] --> 파싱[파싱·청킹]
+    파싱 --> 임베딩[Embedding]
+    파싱 --> BM25[(BM25 Index)]
+    임베딩 --> Milvus[(Milvus Vector DB)]
+    사용자[사용자 질문] --> API[FastAPI 검색 API]
+    API -->|키워드 검색| BM25
+    API -->|의미 검색| Milvus
+    BM25 --> 결합[Hybrid 결과 결합]
+    Milvus --> 결합
+    결합 --> 재정렬[Cross-Encoder Reranker]
+    재정렬 --> LLM[LLM 답변 생성]
+    LLM -->|근거·출처 포함 응답| 사용자
                             </pre>
                         </div>
                         <p class="diagram-desc">
-                            <strong>쉽게 이해하는 시스템 구조:</strong> 사용자가 질문을 입력하면, 검색 엔진이 사내 문서에서 가장 관련이 깊은 본문 구절들을 찾아낸 뒤, AI 모델(LLM)에 근거 자료로 제공하여 오답 없이 정확한 답변을 생성하도록 돕는 구조입니다.
+                            <strong>설계 판단:</strong> BM25로 도메인 전문용어의 정확 일치를, Dense Retrieval로 표현이 다른 의미 유사 문서를 확보했습니다. 두 결과를 결합한 뒤 상위 후보에만 Reranker를 적용해 품질과 연산 비용의 균형을 맞췄습니다.
                         </p>
                     </div>
 
                     <!-- Workflows -->
-                    <div class="project-section">
+                    <div class="project-section workflow">
                         <h5 class="project-section-title"><i data-lucide="shuffle"></i> 핵심 워크플로우</h5>
                         <div class="diagram-container">
                             <pre class="mermaid">
@@ -1053,23 +1306,23 @@ sequenceDiagram
     검색 엔진 (FastAPI)->>문서 저장소 (Milvus/BM25): 2. 연관된 문서 구절 찾기 (하이브리드 검색)
     문서 저장소 (Milvus/BM25)-->>검색 엔진 (FastAPI): 3. 검색된 문서 근거 반환
     검색 엔진 (FastAPI)->>AI 모델 (LLM): 4. 질문과 문서 근거 전달
-    AI 모델 (LLM)-->>사용자: 5. 정확한 최종 답변 전달 (참조 출처 표시)
+    AI 모델 (LLM)-->>사용자: 5. 근거 기반 최종 답변 전달 (참조 출처 표시)
                             </pre>
                         </div>
                         <p class="diagram-desc">
-                            <strong>쉽게 이해하는 동작 흐름:</strong> 사내 문서를 안전하게 보관하면서 사용자가 무언가를 물어볼 때 문서 내에서 연관 구절을 빠르게 수색해 답변해 주는 자동화된 백과사전 프로세스입니다.
+                            <strong>동작 설명:</strong> 질문과 관련된 문서 구절을 먼저 찾고, 해당 근거와 출처를 함께 전달해 답변의 추적 가능성을 높였습니다.
                         </p>
                     </div>
                 </div>
             </div>
 
-            <!-- Project 2: STT -->
-            <div class="project-card reveal">
+            <!-- Project 3: STT -->
+            <div class="project-card reveal project-stt">
                 <div class="project-card-header">
                     <div class="project-title-area">
                         <span class="project-meta-date">2024.10 ~ 2025.02</span>
-                        <h4>2. STT 모델 자동화 추론 및 신뢰도 시각화 시스템 구축</h4>
-                        <p class="project-summary">대용량 음성 처리 도중의 동기적 타임아웃 문제를 해결하고, Whisper 전사 신뢰도 점수를 기반으로 비개발직군도 한눈에 모델 품질을 비교 및 평가할 수 있는 플랫폼을 개발했습니다.</p>
+                        <h4>3. STT 추론 및 품질 평가 시스템 구축</h4>
+                        <p class="project-summary">장시간 음성 처리를 비동기 작업으로 전환하고, 운영 결과의 모델 신뢰 점수와 정답 전사문 기반 WER 평가를 구분한 품질 비교 환경을 구축했습니다.</p>
                         <div class="project-tags">
                             <span class="badge">Whisper</span>
                             <span class="badge">Celery</span>
@@ -1079,7 +1332,7 @@ sequenceDiagram
                         </div>
                     </div>
                     <div class="project-metric-box">
-                        <p class="project-metric-label">도메인 특화 품질 달성</p>
+                        <p class="project-metric-label">정답 전사문 기반 내부 평가</p>
                         <p class="project-metric-value">WER 10% 미만</p>
                     </div>
                 </div>
@@ -1094,10 +1347,11 @@ sequenceDiagram
                                     <h5><i data-lucide="check-circle-2"></i> 담당 역할 및 수행 업무</h5>
                                     <ul class="detail-list">
                                         <li>Whisper 기반 STT 시스템 구축</li>
-                                        <li>문장 및 단어 단위 신뢰도(Confidence Score) 분석 기능 개발</li>
-                                        <li>Celery + Redis 기반 비동기 작업 큐 설계로 대용량 데이터 처리 안정화</li>
+                                        <li>모델 출력의 신뢰 관련 점수를 문장·단어 단위로 집계하는 분석 기능 개발</li>
+                                        <li>HTTP 요청 시간과 장시간 추론을 분리하기 위해 Celery + Redis 기반 비동기 작업 큐 설계</li>
                                         <li>장시간 음성 처리를 위한 백그라운드 워크플로우 구축</li>
-                                        <li>Plotly 및 Streamlit 기반 품질 비교 및 성능 시각화 환경 제공</li>
+                                        <li>운영 모드의 전사 결과·신뢰 점수와 평가 모드의 정답 전사문 기반 WER 계산 기능 분리</li>
+                                        <li>Plotly·Streamlit 기반 모델 품질 비교 및 시각화 환경 제공</li>
                                     </ul>
                                 </div>
                             </div>
@@ -1105,9 +1359,9 @@ sequenceDiagram
                                 <div class="detail-block">
                                     <h5><i data-lucide="award"></i> 주요 성과지표</h5>
                                     <ul class="detail-list">
-                                        <li>건설 도메인 현장에 최적화된 STT 모델 발굴로 <strong>단어 오류율(WER) 10% 미만 달성</strong></li>
-                                        <li>비동기 작업대기열 도입으로 대용량 음성 처리 도중 서비스 다운 타임아웃 방지</li>
-                                        <li>대시보드로 편리한 전사 품질 확인 제공</li>
+                                        <li>건설 도메인 내부 평가셋에 동일 전처리·WER 산식을 적용해 <strong>WER 10% 미만의 모델·특화 어휘집 조합 식별</strong></li>
+                                        <li>비동기 작업 큐 도입으로 장시간 음성 처리 작업을 동기 HTTP 요청 경로에서 분리</li>
+                                        <li>비개발 직군도 전사 결과와 모델별 평가 지표를 비교할 수 있는 대시보드 제공</li>
                                     </ul>
                                 </div>
                             </div>
@@ -1120,52 +1374,29 @@ sequenceDiagram
                         <div class="diagram-container">
                             <pre class="mermaid">
 flowchart TD
-    User((비개발 직군 / 평가자))
-    Dashboard["Streamlit 대시보드\n(성능 시각화 및 모델 비교)"]
-
-    subgraph Backend_Layer ["API 백엔드 계층 (FastAPI)"]
-        APIServer["STT API 서버\n(음성 업로드 및 상태 조회)"]
-    end
-
-    subgraph Async_Queue_Layer ["비동기 작업 큐 계층"]
-        Redis[("Redis\n(메시지 브로커 & 캐시)")]
-        CeleryWorker["Celery 워커\n(백그라운드 비동기 처리)"]
-    end
-
-    subgraph Inference_Analysis_Layer ["STT 추론 및 분석 계층"]
-        WhisperModel["Whisper STT 모델\n(자동 음성 인식)"]
-        ConfidenceAnalyzer["신뢰도 분석 엔진\n(단어/문장 단위 신뢰도 분석)"]
-        WERCalculator["오류율 계산기\n(정량적 품질 지표 WER 산출)"]
-    end
-
-    subgraph Storage_Layer ["데이터 저장소 계층"]
-        FileStore[("음성 파일 저장소\n(MinIO / 로컬)")]
-        DB[("데이터베이스\n(전사 결과 및 메타데이터)")]
-    end
-
-    User <-->|결과 확인 및 비교| Dashboard
-    Dashboard <-->|데이터 요청| APIServer
-
-    APIServer -->|음성 파일 저장| FileStore
-    APIServer -->|비동기 작업 큐잉| Redis
-    Redis -->|작업 할당| CeleryWorker
-
-    CeleryWorker -->|음성 데이터 로드| FileStore
-    CeleryWorker -->|추론 요청| WhisperModel
-    WhisperModel -->|텍스트 & 토큰 신뢰도| ConfidenceAnalyzer
-    ConfidenceAnalyzer --> WERCalculator
-
-    WERCalculator -->|최종 결과 및 지표 저장| DB
-    APIServer <-->|결과 조회| DB
+    User[사용자·평가자] -->|음성 업로드| API[FastAPI API]
+    API --> Store[(MinIO·로컬 저장소)]
+    API -->|작업 등록| Redis[(Redis)]
+    Redis --> Worker[Celery Worker]
+    Worker -->|음성 로드| Store
+    Worker --> Whisper[Whisper STT]
+    Whisper --> Transcript[전사문·토큰 정보]
+    Transcript --> Confidence[모델 신뢰 점수 분석]
+    Reference[정답 전사문<br>평가 모드에서만 사용] --> WER[WER 계산]
+    Transcript --> WER
+    Confidence --> Result[(결과·메타데이터 DB)]
+    WER --> Result
+    Result --> Dashboard[Streamlit·Plotly 대시보드]
+    Dashboard --> User
                             </pre>
                         </div>
                         <p class="diagram-desc">
-                            <strong>쉽게 이해하는 시스템 구조:</strong> 용량이 크거나 긴 녹음 파일을 올렸을 때 화면이 멈추지 않고 백그라운드에서 안전하게 전사되도록 설계된 구조입니다. 웹 서버(FastAPI), 비동기 대기열(Celery/Redis), 그리고 Whisper STT 추론 엔진 및 분석기가 계층별(Layer)로 완벽하게 분리되어 가용성과 안정성을 극대화합니다.
+                            <strong>설계 판단:</strong> 1시간 이상 걸릴 수 있는 추론을 HTTP 요청 수명과 분리하기 위해 Celery·Redis 작업 큐를 선택했습니다. 모델 신뢰 점수는 운영 결과에 제공하고, WER는 정답 전사문이 있는 평가 모드에서만 계산합니다.
                         </p>
                     </div>
 
                     <!-- Workflows -->
-                    <div class="project-section">
+                    <div class="project-section workflow">
                         <h5 class="project-section-title"><i data-lucide="shuffle"></i> 핵심 워크플로우</h5>
                         <div class="diagram-container">
                             <pre class="mermaid">
@@ -1174,37 +1405,38 @@ sequenceDiagram
     FastAPI 서버-->>사용자: 2. 요청 접수 알림 (대기 없이 다른 화면 탐색 가능)
     Note over FastAPI 서버, Whisper 모델: 서버 내부에서 차례대로 백그라운드 변환 시작
     FastAPI 서버->>Whisper 모델: 3. 음성을 텍스트로 자동 받아쓰기 수행
-    Whisper 모델-->>시각화 대시보드: 4. 변환 결과 및 신뢰도 점수 저장
-    사용자->>시각화 대시보드: 5. 변환된 결과 및 단어 오류율(WER) 차트 확인
+    Whisper 모델-->>시각화 대시보드: 4. 전사 결과 및 모델 신뢰 점수 저장
+    사용자->>시각화 대시보드: 5. 전사 결과 확인 (평가셋은 WER 함께 제공)
                             </pre>
                         </div>
                         <p class="diagram-desc">
-                            <strong>쉽게 이해하는 동작 흐름:</strong> 사용자가 긴 회의나 현장 음성 파일을 제출하면 백그라운드에서 STT 변환이 완료되어, 추후 대시보드에서 전사 텍스트와 정확도를 실시간으로 확인하는 흐름입니다.
+                            <strong>동작 설명:</strong> 사용자는 업로드 직후 요청 상태를 받고, 변환이 끝난 뒤 전사문과 모델 신뢰 점수를 조회합니다. 평가 데이터에는 정답 전사문 기준 WER를 추가로 제공합니다.
                         </p>
                     </div>
                 </div>
             </div>
 
-            <!-- Project 3: AI Platform -->
-            <div class="project-card reveal">
+            <!-- Project 2: AI Platform -->
+            <div class="project-card reveal project-platform">
                 <div class="project-card-header">
                     <div class="project-title-area">
                         <span class="project-meta-date">2025.04 ~ 2025.12</span>
-                        <h4>3. AI 플랫폼 개발 및 운영 고도화</h4>
-                        <p class="project-summary">이종 AI 모델(Ollama에서 전환한 vLLM, OCR 등)을 매끄럽게 서빙할 수 있도록 게이트웨이로 단일화하고, 비동기 파이프라인과 Prometheus/Grafana 기반 통합 성능 관찰성을 구축했습니다.</p>
+                        <h4>2. AI 모델 통합 서빙 플랫폼 구축 및 운영 고도화</h4>
+                        <p class="project-summary">8종 이상의 LLM·OCR 모델을 단일 게이트웨이로 통합하고, 장기 작업용 비동기 파이프라인과 메트릭·로그 관찰성, CI/CD를 함께 구축했습니다.</p>
                         <div class="project-tags">
                             <span class="badge">FastAPI</span>
                             <span class="badge">vLLM</span>
                             <span class="badge">Celery</span>
+                            <span class="badge">Redis</span>
                             <span class="badge">MinIO</span>
-                            <span class="badge">Grafana / Loki</span>
+                            <span class="badge">Prometheus / Loki / Grafana</span>
                             <span class="badge">Gitea Actions</span>
                             <span class="badge">PaddleOCR</span>
                         </div>
                     </div>
                     <div class="project-metric-box">
-                        <p class="project-metric-label">통합 서빙 모델 수</p>
-                        <p class="project-metric-value">8종 이상 이종 모델</p>
+                        <p class="project-metric-label">8종 통합 · 동일 조건 부하 테스트</p>
+                        <p class="project-metric-value">처리량 약 2.5배</p>
                     </div>
                 </div>
 
@@ -1218,10 +1450,11 @@ sequenceDiagram
                                     <h5><i data-lucide="check-circle-2"></i> 담당 역할 및 수행 업무</h5>
                                     <ul class="detail-list">
                                         <li>FastAPI + Celery + Redis + MinIO 기반 비동기 AI 플랫폼 설계</li>
-                                        <li>Ollama에서 vLLM으로의 성공적 마이그레이션 및 이종 모델(PaddleOCR, Tesseract 등) 통합 운영</li>
-                                        <li>vLLM 기반 서빙 최적화를 통해 동시성 및 추론 속도(Latency) 개선</li>
-                                        <li>Gitea Actions 기반 빌드 및 테스트 자동화(CI/CD) 파이프라인 구축</li>
-                                        <li>Loki 기반 구조화 추론 로그 설계 및 Grafana 대시보드 구축</li>
+                                        <li>공통 요청·작업 상태·결과 스키마와 모델별 어댑터를 적용한 FastAPI 게이트웨이 구현</li>
+                                        <li>동시 요청 처리량을 높이기 위해 Ollama에서 vLLM으로 LLM 서빙을 전환하고 PaddleOCR·Tesseract 등 이종 모델 통합 운영</li>
+                                        <li>HTTP 요청 수명과 장시간 AI 작업을 분리하기 위해 Celery·Redis 작업 큐와 MinIO 연계</li>
+                                        <li>Gitea Actions에 Ruff, Pytest, 이미지 빌드, 배포, Health Check를 연계</li>
+                                        <li>Prometheus 메트릭·Loki 구조화 로그·Grafana 대시보드 구축</li>
                                         <li>OCR 표 추출(Table Extraction) 자동화 구현</li>
                                         <li>CER/WER 및 Tokens/sec 기반 모델 성능 평가 자동화 체계 구축</li>
                                     </ul>
@@ -1231,9 +1464,9 @@ sequenceDiagram
                                 <div class="detail-block">
                                     <h5><i data-lucide="award"></i> 주요 성과지표</h5>
                                     <ul class="detail-list">
-                                        <li><strong>8종 이상의 상이한 AI 모델들을 하나의 단일 인터페이스로 통합</strong> 운영하여 관리 리소스 절감</li>
-                                        <li>vLLM 도입으로 실시간 LLM 추론 속도 및 동시성 개선</li>
-                                        <li>중앙화 로그 모니터링 구축으로 신속한 인프라 에러 확인 및 안정화</li>
+                                        <li><strong>8종 이상의 이종 AI 모델을 하나의 API 인터페이스로 통합 운영</strong></li>
+                                        <li>사내 운영 환경의 부하 테스트에서 기존 Ollama 대비 <strong>단위 시간당 LLM 처리량 약 2.5배 향상</strong></li>
+                                        <li>자동 검사·테스트·배포와 중앙화 메트릭·로그로 운영 상태 확인 경로 확보</li>
                                     </ul>
                                 </div>
                             </div>
@@ -1245,67 +1478,66 @@ sequenceDiagram
                         <h5 class="project-section-title"><i data-lucide="git-fork"></i> 시스템 아키텍처</h5>
                         <div class="diagram-container">
                             <pre class="mermaid">
-flowchart TD
-    Client[사용자 / 외부 앱] -->|1. AI 연산 요청| Gateway[FastAPI 통합 게이트웨이]
-    
-    subgraph AI_Inference_Engines [AI 모델 추론 엔진 서비스]
-        vLLM["LLM 추론 엔진 - vLLM<br>(기존 Ollama에서 전환 완료)"]
-        OCR[문서 인식 엔진 - PaddleOCR]
-    end
-    
-    Gateway -->|2. LLM 추론 요청 분배| vLLM
-    Gateway -->|3. 글자 및 표 추출 분배| OCR
-
-    subgraph Monitoring [안정성 모니터링 및 배포]
-        Grafana[Grafana 성능 모니터링]
-        Gitea[Gitea Actions 배포 자동화]
-    end
-    
-    Gateway -.->|실시간 연산 로그 전송| Grafana
-    Gitea -.->|코드 변경 시 자동 배포| Gateway
+flowchart TB
+    Client[사용자·외부 앱] --> Gateway[FastAPI 통합 게이트웨이]
+    Gateway -->|즉시 처리| Router[모델 어댑터·라우터]
+    Gateway -->|장기 작업 등록| Redis[(Redis Queue)]
+    Redis --> Celery[Celery Worker]
+    Celery <--> MinIO[(MinIO)]
+    Router --> vLLM[vLLM LLM Serving]
+    Router --> OCR[PaddleOCR·Tesseract]
+    Celery --> vLLM
+    Celery --> OCR
+    Gateway -.메트릭.-> Prometheus[Prometheus]
+    Gateway -.로그.-> Loki[Loki]
+    Celery -.메트릭·로그.-> Prometheus
+    Celery -.로그.-> Loki
+    Prometheus --> Grafana[Grafana]
+    Loki --> Grafana
+    Gitea[Gitea Actions] -.검사·테스트·빌드·배포.-> Docker[Docker 운영 환경]
                             </pre>
                         </div>
                         <p class="diagram-desc">
-                            <strong>쉽게 이해하는 시스템 구조:</strong> AI 모델마다 사용하는 언어와 연산 스펙이 제각각인데, 이를 'FastAPI 통합 게이트웨이'라는 하나의 입구로 정제하여 개발의 편의성을 늘리고 운영 상태를 Grafana 대시보드로 실시간 감시하는 구조입니다.
+                            <strong>설계 판단:</strong> 즉시 응답 가능한 요청과 장시간 GPU·OCR 작업을 분리하고, 모델별 차이는 어댑터 계층에 격리했습니다. 동시 요청 처리량을 높이기 위해 vLLM을 선택하고 Prometheus·Loki·Grafana로 병목과 오류를 함께 추적했습니다.
                         </p>
                     </div>
 
                     <!-- Workflows -->
-                    <div class="project-section">
+                    <div class="project-section workflow">
                         <h5 class="project-section-title"><i data-lucide="shuffle"></i> 핵심 워크플로우</h5>
                         <div class="diagram-container">
                             <pre class="mermaid">
 sequenceDiagram
     개발자->>Gitea 저장소: 1. AI 플랫폼 관련 코드 업데이트 제출 (Push)
     Gitea 저장소->>Gitea Actions (CI/CD): 2. 자동 빌드 및 소스 코드 검증 테스트 실행
-    Gitea Actions (CI/CD)->>운영 서버 (Docker): 3. 안전성 확인 통과 시 무중단 배포 적용
+    Gitea Actions (CI/CD)->>운영 서버 (Docker): 3. 검사 통과 시 이미지 빌드 및 자동 배포
     운영 서버 (Docker)-->>개발자: 4. 최종 정상 가동 헬스체크 및 배포 완료
                             </pre>
                         </div>
                         <p class="diagram-desc">
-                            <strong>쉽게 이해하는 동작 흐름:</strong> 수작업 배포 시 발생 가능한 실수를 방지하기 위해 개발자가 코드를 공유하면 시스템이 테스트 및 무중단 적용까지 원스톱으로 처리하는 자동 배포 프로세스입니다.
+                            <strong>동작 설명:</strong> 코드 변경 시 린팅·유닛 테스트·이미지 빌드·배포·Health Check를 연계해 수동 배포 단계와 오류 가능성을 줄였습니다.
                         </p>
                     </div>
                 </div>
             </div>
 
-            <!-- Project 4: IDP -->
-            <div class="project-card reveal">
+            <!-- Project 1: SSO -->
+            <div class="project-card reveal project-sso">
                 <div class="project-card-header">
                     <div class="project-title-area">
-                        <span class="project-meta-date">2026 ~ 현재</span>
-                        <h4>4. 사내 통합 로그인(IDP) 인프라 구축</h4>
-                        <p class="project-summary">사내의 여러 도메인 플랫폼 및 다양한 내부 솔루션 서비스 간의 안전한 싱글사인온(SSO) 환경을 마련하기 위해 표준 인증 흐름을 설계했습니다.</p>
+                        <span class="project-meta-date">2026.01 ~ 현재</span>
+                        <h4>1. 사내 통합 인증·SSO 인프라 구축 및 서비스 연동 고도화</h4>
+                        <p class="project-summary">서비스별로 분산된 계정과 로그인 흐름을 통합하기 위해 Ory Hydra와 Ory Kratos의 책임을 분리한 인증 구조를 구축하고 대상 서비스 연동을 고도화하고 있습니다.</p>
                         <div class="project-tags">
-                            <span class="badge">ORY Hydra (OAuth2)</span>
-                            <span class="badge">ORY Kratos (OIDC)</span>
-                            <span class="badge">Docker / Infrastructure</span>
-                            <span class="badge">Session Management</span>
+                            <span class="badge">Ory Hydra (OAuth2/OIDC Provider)</span>
+                            <span class="badge">Ory Kratos (Identity Management)</span>
+                            <span class="badge">Docker</span>
+                            <span class="badge">ReBAC</span>
                         </div>
                     </div>
                     <div class="project-metric-box">
-                        <p class="project-metric-label">통합 솔루션 보안 표준</p>
-                        <p class="project-metric-value">OAuth2 / OIDC</p>
+                        <p class="project-metric-label">현재 단계</p>
+                        <p class="project-metric-value">구축·연동 고도화 중</p>
                     </div>
                 </div>
 
@@ -1318,10 +1550,11 @@ sequenceDiagram
                                 <div class="detail-block">
                                     <h5><i data-lucide="check-circle-2"></i> 담당 역할 및 수행 업무</h5>
                                     <ul class="detail-list">
-                                        <li>ORY Hydra 및 Kratos 오픈소스를 도입하여 표준화된 사내 통합 인증 시스템 구축</li>
-                                        <li>OAuth2 및 OIDC(OpenID Connect) 규격 프로토콜 기반의 인증 흐름 설계</li>
-                                        <li>사내 웹 서비스(RP) 간 로그인 연동 및 영속 세션 관리 구조 구현</li>
-                                        <li>Docker 기반 자격증명 인프라 운영 및 트러블슈팅 수행</li>
+                                        <li>Ory Hydra를 OAuth2/OIDC Provider·토큰 발급 계층으로 구성</li>
+                                        <li>Ory Kratos를 로그인·사용자 자격증명·프로필·세션 관리 계층으로 구성</li>
+                                        <li>사내 웹 서비스(RP)의 Authorization Code 흐름, 토큰 검증, 애플리케이션 세션 구조 구현</li>
+                                        <li>Kratos 중심 사용자 인증 정보 관리와 ReBAC 기반 조직도·계층형 권한 모델 설계</li>
+                                        <li>Docker 기반 인증 인프라 구성, 보안 경고 알림·SMS fallback 연동 로직 구현</li>
                                     </ul>
                                 </div>
                             </div>
@@ -1329,8 +1562,9 @@ sequenceDiagram
                                 <div class="detail-block">
                                     <h5><i data-lucide="award"></i> 주요 성과지표</h5>
                                     <ul class="detail-list">
-                                        <li>서비스마다 중복 로그인을 해야 했던 복잡한 가정을 <strong>하나의 ID와 패스워드로 통합(SSO) 로그인</strong>하도록 일원화</li>
-                                        <li>글로벌 기업 표준인 OAuth2 및 OIDC를 도입하여 안전한 인증 및 세션 관리 구조 확보</li>
+                                        <li>사내 통합 로그인 기반을 구축하고 대상 서비스의 <strong>SSO·세션 연동을 단계적으로 고도화</strong></li>
+                                        <li>사용자 자격증명 관리와 OAuth2/OIDC 프로토콜 계층을 분리해 신규 서비스 연동 기반 확보</li>
+                                        <li>인증과 관계 기반 권한 모델을 분리해 조직·역할 변경에 대응할 수 있는 구조 마련</li>
                                     </ul>
                                 </div>
                             </div>
@@ -1343,30 +1577,48 @@ sequenceDiagram
                         <div class="diagram-container">
                             <pre class="mermaid">
 flowchart LR
-    사용자[사용자 브라우저] -->|1. 한 번 로그인 수행| IDP[ORY Kratos/Hydra 통합 로그인 서버]
-    IDP -->|2. 인증 세션 자동 유지| ServiceA[연동된 사내 플랫폼 및 웹 서비스들]
+    Browser[사용자 브라우저] --> RP[사내 웹 서비스·RP]
+    RP -->|Authorization Request| Hydra[Ory Hydra<br>OAuth2·OIDC Provider]
+    Hydra --> Login[Login·Consent 연동 계층]
+    Login -->|사용자 인증·세션 확인| Kratos[Ory Kratos<br>Identity Management]
+    Kratos --> Login
+    Login --> Hydra
+    Hydra -->|Authorization Code| RP
+    RP -->|Code 교환| Hydra
+    Hydra -->|ID Token·Access Token| RP
+    RP -->|애플리케이션 세션| Browser
                             </pre>
                         </div>
                         <p class="diagram-desc">
-                            <strong>쉽게 이해하는 시스템 구조:</strong> 사내의 여러 개 플랫폼 솔루션들을 매번 가입하고 로그인할 필요 없이, 공통으로 권한을 인증해 주는 중앙 로그인 시스템을 구축하여 편의성을 하나로 묶어낸 SSO 인프라 구조입니다.
+                            <strong>설계 판단:</strong> 사용자 생명주기와 OAuth2/OIDC 토큰 발급 책임을 분리하기 위해 Kratos와 Hydra를 각각 Identity 계층과 Protocol 계층으로 구성했습니다. 각 서비스는 토큰을 검증한 뒤 자체 애플리케이션 세션을 생성합니다.
                         </p>
                     </div>
 
                     <!-- Workflows -->
-                    <div class="project-section">
+                    <div class="project-section workflow">
                         <h5 class="project-section-title"><i data-lucide="shuffle"></i> 핵심 워크플로우</h5>
                         <div class="diagram-container">
                             <pre class="mermaid">
 sequenceDiagram
-    사용자->>사내 웹 서비스: 1. 서비스 접속 후 로그인 클릭
-    사내 웹 서비스->>통합 인증 서버 (ORY): 2. 로그인 프로토콜 위임 요청
-    사용자->>통합 인증 서버 (ORY): 3. 중앙 로그인 창에서 아이디/패스워드 입력
-    통합 인증 서버 (ORY)-->>사내 웹 서비스: 4. 계정 검증 성공 및 안전 토큰(세션) 전달
-    사내 웹 서비스-->>사용자: 5. 로그인 성공 (이후 다른 사내 서비스 접속 시 자동 통과)
+    participant U as 사용자
+    participant RP as 사내 웹 서비스(RP)
+    participant H as Ory Hydra
+    participant LC as Login·Consent 계층
+    participant K as Ory Kratos
+    U->>RP: 1. 로그인 요청
+    RP->>H: 2. Authorization Request
+    H->>LC: 3. Login Challenge 전달
+    LC->>K: 4. 사용자 인증·세션 확인
+    K-->>LC: 5. Identity·Session 반환
+    LC->>H: 6. 로그인·동의 승인
+    H-->>RP: 7. Authorization Code 반환
+    RP->>H: 8. Code를 토큰으로 교환
+    H-->>RP: 9. ID Token·Access Token 발급
+    RP-->>U: 10. 애플리케이션 세션 생성
                             </pre>
                         </div>
                         <p class="diagram-desc">
-                            <strong>쉽게 이해하는 동작 흐름:</strong> 개별 솔루션들에 자격증명 수치를 전달하지 않고, 중앙 보안 서버에서 안전하게 사용자를 인증한 뒤 다수의 웹 사이트 연동 세션을 일괄 승인하는 통합 흐름입니다.
+                            <strong>동작 설명:</strong> 사용자 비밀번호를 각 서비스에 전달하지 않고 중앙 인증 계층에서 검증합니다. RP는 OIDC 결과를 바탕으로 자체 세션을 만들며, ID Token·Access Token과 애플리케이션 세션의 역할을 구분했습니다.
                         </p>
                     </div>
                 </div>
@@ -1395,10 +1647,10 @@ sequenceDiagram
                             <span class="academic-date">2022.12 ~ 2023.03</span>
                         </div>
                         <p class="academic-desc">
-                            한 가지 모달리티의 한계를 극복하기 위해 다차원 감정 지표(VAD)를 적용한 BERT 텍스트 모델과 CNN 안면 영상 모델을 융합하는 멀티모달 알고리즘을 개발하였습니다. 기존 단일 감정 분석 성능 대비 약 6%의 성능 향상을 이뤄내어 가치를 인정받았습니다.
+                            다차원 감정 지표(VAD)를 적용한 BERT 텍스트 모델과 CNN 안면 영상 모델을 결합한 멀티모달 감정 인식 구조를 설계·구현했습니다. 논문 내 동일 평가 조건의 주요 성능 지표에서 기존 단일 분석 모델 대비 약 6% 개선했습니다.
                         </p>
                         <div class="academic-links">
-                            <a href="https://www.dbpia.co.kr/journal/voisDetail?voisId=VOIS00724969" target="_blank" class="academic-link">
+                            <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11413176" target="_blank" class="academic-link">
                                 <i data-lucide="external-link"></i> DBpia 논문 링크
                             </a>
                             <a href="https://health-coding.tistory.com/74" target="_blank" class="academic-link">
@@ -1479,7 +1731,7 @@ sequenceDiagram
     <!-- Footer -->
     <footer>
         <div class="container">
-            <p>© 2026 조찬영 (jo chanyoung). All rights reserved.</p>
+            <p>© 2026 조찬영 (Chanyoung Jo). All rights reserved.</p>
             <div class="footer-socials">
                 <a href="mailto:ksnu2001598@gmail.com" title="Email"><i data-lucide="mail"></i></a>
                 <a href="https://health-coding.tistory.com/" target="_blank" title="Blog"><i data-lucide="book-open"></i></a>
