@@ -381,10 +381,11 @@
 
         #experience .section-title { order: 0; align-self: flex-start; }
         #experience .company-header { order: 1; }
-        #experience .project-sso { order: 2; }
-        #experience .project-platform { order: 3; }
-        #experience .project-stt { order: 4; }
-        #experience .project-rag { order: 5; }
+        #experience .project-tova { order: 2; }
+        #experience .project-sso { order: 3; }
+        #experience .project-platform { order: 4; }
+        #experience .project-stt { order: 5; }
+        #experience .project-rag { order: 6; }
 
         .company-header {
             margin-bottom: 3rem;
@@ -857,6 +858,7 @@
                 break-inside: auto;
                 page-break-inside: auto;
             }
+            .project-sso,
             .project-platform,
             .project-stt,
             .project-rag {
@@ -1071,6 +1073,7 @@
                 padding-top: 2rem !important;
                 border-top: 8px solid #e5e7eb !important;
             }
+            #experience .project-sso,
             #experience .project-platform,
             #experience .project-stt,
             #experience .project-rag,
@@ -1218,12 +1221,66 @@
                 </div>
             </div>
 
-            <!-- Project 4: RAG -->
+            <!-- Project 1: TOVA -->
+            <div class="project-card reveal project-tova" id="tova">
+                <div class="project-card-header">
+                    <div class="project-title-area">
+                        <span class="project-meta-date">2026년 하반기 ~ 현재</span>
+                        <h4>1. TOVA 2.0 | 도로 교통량 예측 모델 보정 자동화 및 계산 엔진 개선</h4>
+                        <p class="project-summary">오래된 기술 스택과 유지보수가 어려운 코드 구조를 개선하기 위한 TOVA 2.0 개발에 합류해, <strong>교통량 자동정산 기능 개발과 통행배정 엔진의 C++ 이식</strong>을 맡고 있습니다.</p>
+                        <div class="project-tags">
+                            <span class="badge">Fortran</span>
+                            <span class="badge">Rust</span>
+                            <span class="badge">Python</span>
+                            <span class="badge">C++</span>
+                            <span class="badge">React</span>
+                            <span class="badge">TypeScript</span>
+                            <span class="badge">Tauri</span>
+                            <span class="badge">FastAPI</span>
+                            <span class="badge">PostGIS</span>
+                        </div>
+                    </div>
+                    <div class="project-metric-box">
+                        <p class="project-metric-label">2025년 전국권 관측지점</p>
+                        <p class="project-metric-value">도로 구간 매칭률 96.0%</p>
+                    </div>
+                </div>
+
+                <div class="project-sections">
+                    <div class="project-section">
+                        <h5 class="project-section-title"><i data-lucide="info"></i> 개요 및 성과</h5>
+                        <div class="project-details-grid">
+                            <div>
+                                <div class="detail-block">
+                                    <h5><i data-lucide="check-circle-2"></i> 담당 역할 및 수행 업무</h5>
+                                    <ul class="detail-list">
+                                        <li>실제 교통량을 측정한 지점을 TOVA 도로망의 상·하행 구간에 연결하고, 모델이 계산한 교통량과 실측값을 지도에서 비교하는 기능 개발</li>
+                                        <li>도로별 속도·용량을 조정한 후보를 반복 실행해, 어떤 설정이 실측 교통량과의 오차를 줄이는지 비교하고 재실행으로 검증하는 자동정산 기능 구현</li>
+                                        <li>기존 Fortran 통행배정 엔진의 계산 로직을 <strong>Rust·Python·C++로 각각 이식</strong>하고, 계산 결과와 실행시간을 비교해 <strong>TOVA 2.0 배정 엔진의 구현 언어로 C++ 선정</strong></li>
+                                        <li>배정 설정 저장, 지도에서 기준선 그리기, 기준선과 교차하는 도로 조회를 TOVA 2.0에 반영하고 자동정산 전체 흐름의 연동·검증 진행</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="detail-block">
+                                    <h5><i data-lucide="award"></i> 주요 성과지표</h5>
+                                    <ul class="detail-list">
+                                        <li>2025년 전국권 관측지점 <strong>3,983곳 중 3,823곳</strong>을 TOVA 상·하행 도로 구간에 매칭</li>
+                                        <li>동일한 전국권 입력·16스레드 비교 실험에서 <strong>Fortran 약 452초 → C++ 약 340초</strong>로 실행시간 약 25% 단축</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 5: RAG -->
             <div class="project-card reveal project-rag">
                 <div class="project-card-header">
                     <div class="project-title-area">
                         <span class="project-meta-date">2024.08 ~ 2025.04</span>
-                        <h4>4. RAG 기반 건설 문서 검색 시스템 구축 및 고도화</h4>
+                        <h4>5. RAG 기반 건설 문서 검색 시스템 구축 및 고도화</h4>
                         <p class="project-summary">건설 도메인 문서의 검색 품질을 높이기 위해 Hybrid Search와 Reranker를 적용하고, 검색 파라미터를 반복 가능한 방식으로 비교하는 평가 체계를 구축했습니다.</p>
                         <div class="project-tags">
                             <span class="badge">Python</span>
@@ -1316,12 +1373,12 @@ sequenceDiagram
                 </div>
             </div>
 
-            <!-- Project 3: STT -->
+            <!-- Project 4: STT -->
             <div class="project-card reveal project-stt">
                 <div class="project-card-header">
                     <div class="project-title-area">
                         <span class="project-meta-date">2024.10 ~ 2025.02</span>
-                        <h4>3. STT 추론 및 품질 평가 시스템 구축</h4>
+                        <h4>4. STT 추론 및 품질 평가 시스템 구축</h4>
                         <p class="project-summary">장시간 음성 처리를 비동기 작업으로 전환하고, 운영 결과의 모델 신뢰 점수와 정답 전사문 기반 WER 평가를 구분한 품질 비교 환경을 구축했습니다.</p>
                         <div class="project-tags">
                             <span class="badge">Whisper</span>
@@ -1416,12 +1473,12 @@ sequenceDiagram
                 </div>
             </div>
 
-            <!-- Project 2: AI Platform -->
+            <!-- Project 3: AI Platform -->
             <div class="project-card reveal project-platform">
                 <div class="project-card-header">
                     <div class="project-title-area">
                         <span class="project-meta-date">2025.04 ~ 2025.12</span>
-                        <h4>2. AI 모델 통합 서빙 플랫폼 구축 및 운영 고도화</h4>
+                        <h4>3. AI 모델 통합 서빙 플랫폼 구축 및 운영 고도화</h4>
                         <p class="project-summary">8종 이상의 LLM·OCR 모델을 단일 게이트웨이로 통합하고, 장기 작업용 비동기 파이프라인과 메트릭·로그 관찰성, CI/CD를 함께 구축했습니다.</p>
                         <div class="project-tags">
                             <span class="badge">FastAPI</span>
@@ -1521,13 +1578,13 @@ sequenceDiagram
                 </div>
             </div>
 
-            <!-- Project 1: SSO -->
+            <!-- Project 2: SSO -->
             <div class="project-card reveal project-sso">
                 <div class="project-card-header">
                     <div class="project-title-area">
-                        <span class="project-meta-date">2026.01 ~ 현재</span>
-                        <h4>1. 사내 통합 인증·SSO 인프라 구축 및 서비스 연동 고도화</h4>
-                        <p class="project-summary">서비스별로 분산된 계정과 로그인 흐름을 통합하기 위해 Ory Hydra와 Ory Kratos의 책임을 분리한 인증 구조를 구축하고 대상 서비스 연동을 고도화하고 있습니다.</p>
+                        <span class="project-meta-date">2026.01 ~ 2026.07</span>
+                        <h4>2. 사내 통합 인증·SSO 인프라 구축 및 서비스 연동 고도화</h4>
+                        <p class="project-summary">서비스별로 분산된 계정과 로그인 흐름을 통합하기 위해 Ory Hydra와 Ory Kratos의 책임을 분리한 인증 구조를 구축하고 대상 서비스의 로그인·세션 연동을 고도화했습니다.</p>
                         <div class="project-tags">
                             <span class="badge">Ory Hydra (OAuth2/OIDC Provider)</span>
                             <span class="badge">Ory Kratos (Identity Management)</span>
@@ -1536,8 +1593,8 @@ sequenceDiagram
                         </div>
                     </div>
                     <div class="project-metric-box">
-                        <p class="project-metric-label">현재 단계</p>
-                        <p class="project-metric-value">구축·연동 고도화 중</p>
+                        <p class="project-metric-label">프로젝트 상태</p>
+                        <p class="project-metric-value">2026년 7월 종료</p>
                     </div>
                 </div>
 
